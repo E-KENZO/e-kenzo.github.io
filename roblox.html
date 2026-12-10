@@ -67,7 +67,7 @@ function sendOrder(){
   if(!selected){alert("សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន");return;}
   if(!username){alert("សូមបញ្ចូល Roblox Username");return;}
   const message=`សួស្តីបង ខ្ញុំចង់បញ្ជាទិញ Robux\\nកញ្ចប់៖ ${selected.robux}\\nតម្លៃ៖ ${selected.price}\\nRoblox Username៖ ${username}\\nទំនាក់ទំនង៖ ${contact}`;
-  const url=TELEGRAM_LINK + (TELEGRAM_LINK.endsWith("/") ? "" : "");
+  const url=TELEGRAM_LINK + (@rbeab_serj("/") ? "" : "");
   window.open(url, "_blank");
   alert("សូមផ្ញើព័ត៌មានបញ្ជាទិញទៅ Telegram ហើយភ្ជាប់រូបបង្កាន់ដៃដោយដៃ។\\n\\n"+message);
 }
