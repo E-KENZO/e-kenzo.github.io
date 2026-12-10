@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JN Store | Roblox Robux</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Khmer",sans-serif;background:#071b13;color:#fff}
+header{padding:16px 5%;display:flex;justify-content:space-between;align-items:center;background:#0b2a1c;border-bottom:1px solid #1b6845;gap:12px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:900;color:#55ef9b}.back{color:#d8ffea;text-decoration:none;background:#174a31;padding:9px 13px;border-radius:9px}
+main{max-width:1050px;margin:auto;padding:24px 16px 50px}
+.intro{padding:24px;border-radius:18px;background:linear-gradient(120deg,#087c48,#0d5536);margin-bottom:24px}
+.intro h1{margin:0 0 8px}.intro p{margin:0;color:#dcffea}
+h2{font-size:22px}.packages{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.pack{background:#103c29;border:1px solid #247a50;border-radius:16px;padding:18px;box-shadow:0 10px 25px #0003}
+.pack h3{margin:0 0 8px;font-size:20px}.amount{font-size:27px;font-weight:900;color:#62f2a2}.price{color:#d2e8da;margin:8px 0 15px}
+button{border:0;border-radius:10px;padding:11px 15px;background:#31d77d;color:#062616;font-weight:900;cursor:pointer;width:100%;font-size:15px}
+.panel{margin-top:24px;background:#0d3020;border:1px solid #205f3e;border-radius:17px;padding:20px}
+label{display:block;margin:14px 0 7px;color:#d8f6e4}
+input,select{width:100%;padding:12px;border-radius:9px;border:1px solid #367c55;background:#071b13;color:#fff;font-size:15px}
+.note{font-size:13px;color:#a9c9b6;line-height:1.6}
+.selected{color:#65f3a4;font-weight:bold}
+footer{text-align:center;color:#8eae9c;padding:24px;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="logo">JN STORE · ROBLOX</div><a class="back" href="index.html">← ត្រឡប់ទៅទំព័រដើម</a></header>
+<main>
+<section class="intro"><h1>កញ្ចប់ Robux</h1><p>ជ្រើសរើសកញ្ចប់ដែលអ្នកចង់ទិញ។ អ្នកអាចកែចំនួន និងតម្លៃក្នុងកូដបាន។</p></section>
+<h2>ជ្រើសរើសកញ្ចប់</h2>
+<div class="packages" id="packages"></div>
+<section class="panel" id="order">
+<h2>ព័ត៌មានការបញ្ជាទិញ</h2>
+<p class="note">កញ្ចប់ដែលបានជ្រើស៖ <span class="selected" id="chosen">មិនទាន់ជ្រើសរើស</span></p>
+<label for="username">Roblox Username</label><input id="username" placeholder="បញ្ចូល Roblox username">
+<label for="telegram">Telegram Username ឬ លេខទូរស័ព្ទ (សម្រាប់ទាក់ទង)</label><input id="telegram" placeholder="@username">
+<button style="margin-top:18px" onclick="sendOrder()">បន្តបញ្ជាទិញតាម Telegram</button>
+<p class="note">ចំណាំ៖ ដាក់ Telegram link/username របស់ហាងនៅក្នុងអថេរ TELEGRAM_LINK ខាងក្រោម។ ការផ្ញើរូបបង្កាន់ដៃតាមតំណ Telegram អាចត្រូវភ្ជាប់រូបដោយដៃ។</p>
+</section>
+</main>
+<footer>© 2026 JN Store</footer>
+<script>
+// កែតែកន្លែងនេះ ដើម្បីប្ដូរកញ្ចប់ និងតម្លៃ
+const PACKAGES = [
+  {name:"Starter", robux:"100 Robux", price:"$1.00"},
+  {name:"Basic", robux:"400 Robux", price:"$4.00"},
+  {name:"Popular", robux:"800 Robux", price:"$8.00"},
+  {name:"Premium", robux:"1,700 Robux", price:"$17.00"}
+];
+// ប្ដូរទៅ Telegram របស់ហាងអ្នក ឧ. https://t.me/YourUsername
+const TELEGRAM_LINK = "https://t.me/";
+
+let selected = null;
+const wrap = document.getElementById("packages");
+PACKAGES.forEach((p,i)=>{
+  const card=document.createElement("div"); card.className="pack";
+  card.innerHTML=`<h3>${p.name}</h3><div class="amount">${p.robux}</div><div class="price">តម្លៃ៖ ${p.price}</div><button type="button">ជ្រើសរើសកញ្ចប់នេះ</button>`;
+  card.querySelector("button").addEventListener("click",()=>{
+    selected=p; document.getElementById("chosen").textContent=`${p.robux} — ${p.price}`;
+    document.getElementById("order").scrollIntoView({behavior:"smooth"});
+  });
+  wrap.appendChild(card);
+});
+function sendOrder(){
+  const username=document.getElementById("username").value.trim();
+  const contact=document.getElementById("telegram").value.trim();
+  if(!selected){alert("សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន");return;}
+  if(!username){alert("សូមបញ្ចូល Roblox Username");return;}
+  const message=`សួស្តីបង ខ្ញុំចង់បញ្ជាទិញ Robux\\nកញ្ចប់៖ ${selected.robux}\\nតម្លៃ៖ ${selected.price}\\nRoblox Username៖ ${username}\\nទំនាក់ទំនង៖ ${contact}`;
+  const url=TELEGRAM_LINK + (TELEGRAM_LINK.endsWith("/") ? "" : "");
+  window.open(url, "_blank");
+  alert("សូមផ្ញើព័ត៌មានបញ្ជាទិញទៅ Telegram ហើយភ្ជាប់រូបបង្កាន់ដៃដោយដៃ។\\n\\n"+message);
+}
+</script>
+</body>
+</html>
