@@ -27,7 +27,7 @@ main{max-width:1050px;margin:auto;padding:26px 18px;position:relative;z-index:1}
 .game{display:block;text-decoration:none;color:white;max-width:330px;background:#103c29;border:1px solid #247a50;border-radius:20px;overflow:hidden;transition:transform .28s ease,border-color .28s,box-shadow .28s;box-shadow:0 12px 28px #0004}
 .game:hover{transform:translateY(-4px);border-color:#61f5a2;box-shadow:0 15px 32px #0006,0 0 18px #61f5a222}
 .game:active{transform:scale(.985)}
-.game-art{height:155px;display:grid;place-items:center;background:linear-gradient(135deg,#183d2b,#0b6b40);font-size:64px}
+.game-art{height:155px;display:grid;place-items:center;background:linear-gradient(135deg,#183d2b,#0b6b40);overflow:hidden}.game-art img{display:block;width:100%;height:100%;object-fit:cover}
 .game-info{padding:17px}.game-info h2{margin:0 0 7px}.game-info p{margin:0;color:#b9d9c7;font-size:14px}
 .go{display:inline-block;margin-top:14px;background:#31d77d;color:#062616;font-weight:800;padding:10px 16px;border-radius:10px;transition:filter .2s,transform .2s}
 .game:hover .go{filter:brightness(1.08)}footer{text-align:center;color:#8eae9c;padding:30px 10px;font-size:13px}
@@ -55,7 +55,7 @@ main{max-width:1050px;margin:auto;padding:26px 18px;position:relative;z-index:1}
  <div class="dots" id="dots"><button class="dot active" aria-label="Banner 1"></button><button class="dot" aria-label="Banner 2"></button><button class="dot" aria-label="Banner 3"></button></div>
 </div>
 <h2 class="section-title">ជ្រើសរើសហ្គេម</h2>
-<a class="game" href="roblox.html"><div class="game-art">🎮</div><div class="game-info"><h2>Roblox</h2><p>ចុចទីនេះ ដើម្បីមើលកញ្ចប់ Robux</p><span class="go">ចូលទិញ Robux →</span></div></a>
+<a class="game" href="roblox.html"><div class="game-art"><img src="assets/roblox-home.png" alt="រូប Roblox" loading="lazy"></div><div class="game-info"><h2>Roblox</h2><p>ចុចទីនេះ ដើម្បីមើលកញ្ចប់ Robux</p><span class="go">ចូលទិញ Robux →</span></div></a>
 </main><footer>© 2026 JN Store. All rights reserved.</footer>
 <div class="modal" id="loginModal" onclick="if(event.target===this)closeLogin()"><div class="modal-box"><span class="close" onclick="closeLogin()">✕</span><h2>ចូលគណនី JN Store</h2>
 <label>អ៊ីមែល ឬ ឈ្មោះគណនី</label><input placeholder="បញ្ចូលអ៊ីមែល ឬឈ្មោះគណនី"><label>ពាក្យសម្ងាត់</label><input type="password" placeholder="បញ្ចូលពាក្យសម្ងាត់">

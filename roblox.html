@@ -8,7 +8,7 @@ header{padding:14px 5%;display:flex;justify-content:space-between;align-items:ce
 .logo{font-size:22px;font-weight:900;color:#55ef9b}.head-right{display:flex;gap:9px;align-items:center}
 .back,.login-btn{color:#e7fff0;background:#12452e;border:1px solid #4cbd7d;padding:9px 12px;border-radius:9px;text-decoration:none;font-weight:bold;cursor:pointer}
 main{max-width:1050px;margin:auto;padding:22px 16px 45px;position:relative;z-index:1}
-.intro{padding:22px;border-radius:18px;background:linear-gradient(110deg,#087c48,#0d5536);margin-bottom:21px;position:relative;overflow:hidden}
+.robux-banner{display:block;width:100%;height:auto;max-height:340px;object-fit:cover;border-radius:18px;margin:0 0 18px;border:1px solid #247a50;box-shadow:0 12px 28px #0005}.intro{padding:22px;border-radius:18px;background:linear-gradient(110deg,#087c48,#0d5536);margin-bottom:21px;position:relative;overflow:hidden}
 .intro:after{content:"";position:absolute;top:-55%;left:-45%;width:23%;height:210%;background:linear-gradient(90deg,transparent,#fff8,transparent);transform:rotate(25deg);animation:shine 3.8s linear infinite}
 @keyframes shine{0%{left:-45%}100%{left:130%}}
 .intro h1{margin:0 0 7px;font-size:25px}.intro p{margin:0;color:#dcffea;font-size:14px}
@@ -42,6 +42,7 @@ button{transition:filter .2s,transform .2s,background .2s}button:active{transfor
 <body><div class="gold-rain"></div>
 <header><div class="logo">JN STORE · ROBLOX</div><div class="head-right"><a class="back" href="index.html">← ទំព័រដើម</a><button class="login-btn" onclick="openLogin()">ចូលគណនី</button></div></header>
 <main>
+<img class="robux-banner" src="assets/robux-banner.png" alt="Roblox Robux top up banner">
 <section class="intro"><h1>កញ្ចប់ Robux</h1><p>ជ្រើសរើសកញ្ចប់ដែលអ្នកចង់ទិញ</p></section>
 <h2>ជ្រើសរើសកញ្ចប់</h2><div class="packages" id="packages"></div>
 <section class="panel" id="order"><h2>បញ្ជាក់ការបញ្ជាទិញ</h2><p class="order-summary" id="chosen">សូមជ្រើសរើសកញ្ចប់</p>
