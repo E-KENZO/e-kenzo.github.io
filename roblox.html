@@ -3,7 +3,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JN Store | Roblox Robux</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Khmer",sans-serif;background:#071b13;color:#fff;overflow-x:hidden}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}button,a,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #f4d16f;outline-offset:3px}body{margin:0;font-family:Arial,"Noto Sans Khmer",sans-serif;background:#071b13;color:#fff;overflow-x:hidden}
 header{padding:14px 5%;display:flex;justify-content:space-between;align-items:center;background:#0b2a1c;border-bottom:1px solid #1b6845;gap:10px;flex-wrap:wrap;position:relative;z-index:2}
 .logo{font-size:22px;font-weight:900;color:#55ef9b}.head-right{display:flex;gap:9px;align-items:center}
 .back,.login-btn{color:#e7fff0;background:#12452e;border:1px solid #4cbd7d;padding:9px 12px;border-radius:9px;text-decoration:none;font-weight:bold;cursor:pointer}
@@ -27,7 +27,7 @@ h2{font-size:20px;margin:0 0 13px}
 label{display:block;margin:12px 0 6px;color:#d8f6e4}
 input{width:100%;padding:11px;border-radius:9px;border:1px solid #367c55;background:#071b13;color:#fff;font-size:15px}
 .order-summary{color:#ffe08a;font-weight:bold;margin:0 0 10px}
-.send{margin-top:15px;border:0;border-radius:10px;padding:12px;background:linear-gradient(90deg,#e5b844,#ffe69a,#d9a32c);color:#2b1b00;font-weight:900;cursor:pointer;width:100%;font-size:15px;box-shadow:0 5px 18px #d7a53644}
+.send{margin-top:15px;border:0;border-radius:10px;padding:12px;background:linear-gradient(90deg,#e5b844,#ffe69a,#d9a32c);color:#2b1b00;font-weight:900;cursor:pointer;width:100%;font-size:15px;box-shadow:0 5px 18px #d7a53644;transition:filter .2s,transform .2s,box-shadow .2s}
 .note{font-size:12px;color:#a9c9b6;line-height:1.55}
 .gold-rain{position:fixed;inset:-20% 0 0;pointer-events:none;z-index:3;opacity:.58;background-image:radial-gradient(circle,#ffe08a 1px,transparent 2px),radial-gradient(circle,#d9a82f 1.5px,transparent 2.5px),radial-gradient(circle,#fff1b0 1px,transparent 2px);background-size:83px 113px,137px 167px,191px 139px;background-position:0 0,40px 30px,90px 70px;animation:goldfall 12s linear infinite}
 @keyframes goldfall{to{transform:translateY(30%)}}
@@ -37,6 +37,7 @@ input{width:100%;padding:11px;border-radius:9px;border:1px solid #367c55;backgro
 .modal-box button{margin-top:14px;width:100%;padding:11px;border:0;border-radius:9px;background:#e9c15a;color:#2c1c00;font-weight:bold}.close{float:right;cursor:pointer;color:#ffe7a1}
 footer{text-align:center;color:#8eae9c;padding:20px;font-size:13px;position:relative;z-index:1}
 @media(max-width:360px){.packages{gap:7px}.pack{padding:10px 5px}.pack h3{font-size:12px}.price{font-size:11px}.pack button{font-size:10px}}
+button{transition:filter .2s,transform .2s,background .2s}button:active{transform:scale(.98);filter:brightness(1.08)}a{transition:filter .2s}a:active{filter:brightness(1.15)}
 </style></head>
 <body><div class="gold-rain"></div>
 <header><div class="logo">JN STORE · ROBLOX</div><div class="head-right"><a class="back" href="index.html">← ទំព័រដើម</a><button class="login-btn" onclick="openLogin()">ចូលគណនី</button></div></header>

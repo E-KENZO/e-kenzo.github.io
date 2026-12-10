@@ -1,44 +1,78 @@
 <!DOCTYPE html>
-<html lang="km">
-<head>
+<html lang="km"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JN Store | Home</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Khmer",sans-serif;background:#071b13;color:#fff;overflow-x:hidden}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,"Noto Sans Khmer",sans-serif;background:#071b13;color:#fff;overflow-x:hidden}
+button,a,input{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #f4d16f;outline-offset:3px}
 header{padding:16px 5%;display:flex;justify-content:space-between;align-items:center;background:#0b2a1c;border-bottom:1px solid #1b6845;position:relative;z-index:2}
-.logo{font-size:24px;font-weight:900;color:#55ef9b}.head-right{display:flex;align-items:center;gap:12px}
-.login-btn,.back{border:1px solid #4cbd7d;color:#e7fff0;background:#12452e;padding:9px 13px;border-radius:10px;font-weight:bold;cursor:pointer;text-decoration:none}
-main{max-width:1050px;margin:auto;padding:28px 18px;position:relative;z-index:1}
-.hero{min-height:190px;border-radius:22px;padding:35px 28px;background:linear-gradient(120deg,#087c48,#12b76a,#064b32);display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 15px 40px #0005;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;top:-50%;left:-45%;width:25%;height:200%;background:linear-gradient(90deg,transparent,#ffffff55,transparent);transform:rotate(25deg);animation:shine 4s linear infinite}
-@keyframes shine{0%{left:-45%}100%{left:130%}}
-.hero h1{font-size:clamp(26px,5vw,42px);margin:0 0 10px}.hero p{margin:0;color:#e1ffed}.hero-mark{font-size:76px}
-.section-title{margin:34px 0 16px;font-size:23px}
-.game{display:block;text-decoration:none;color:white;max-width:330px;background:#103c29;border:1px solid #247a50;border-radius:20px;overflow:hidden;transition:.2s;box-shadow:0 12px 28px #0004}
-.game:hover{transform:translateY(-5px);border-color:#61f5a2}
+.logo{font-size:24px;font-weight:900;color:#55ef9b}.login-btn{border:1px solid #4cbd7d;color:#e7fff0;background:#12452e;padding:9px 13px;border-radius:10px;font-weight:bold;cursor:pointer;transition:background .22s,transform .22s,box-shadow .22s}
+.login-btn:hover{background:#1b6540;box-shadow:0 0 16px #45e98b33}.login-btn:active{transform:scale(.97)}
+main{max-width:1050px;margin:auto;padding:26px 18px;position:relative;z-index:1}
+.carousel{position:relative;overflow:hidden;border-radius:22px;box-shadow:0 15px 40px #0006;touch-action:pan-y;user-select:none}
+.track{display:flex;transition:transform .65s cubic-bezier(.22,.75,.25,1);will-change:transform}
+.slide{flex:0 0 100%;width:100%;aspect-ratio:1200/420;background:#0d5536}
+.slide img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid #ffffff70;border-radius:50%;background:#071b13aa;color:white;font-size:25px;cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .2s,box-shadow .2s;backdrop-filter:blur(5px)}
+.arrow:hover{background:#0c7445;box-shadow:0 0 18px #9affc466}.arrow:active{transform:translateY(-50%) scale(.92)}
+.prev{left:13px}.next{right:13px}
+.dots{position:absolute;bottom:13px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+.dot{width:9px;height:9px;border:0;border-radius:99px;background:#ffffff88;padding:0;cursor:pointer;transition:width .3s,background .3s}
+.dot.active{width:26px;background:#ffe08a}
+.section-title{margin:32px 0 16px;font-size:23px}
+.game{display:block;text-decoration:none;color:white;max-width:330px;background:#103c29;border:1px solid #247a50;border-radius:20px;overflow:hidden;transition:transform .28s ease,border-color .28s,box-shadow .28s;box-shadow:0 12px 28px #0004}
+.game:hover{transform:translateY(-4px);border-color:#61f5a2;box-shadow:0 15px 32px #0006,0 0 18px #61f5a222}
+.game:active{transform:scale(.985)}
 .game-art{height:155px;display:grid;place-items:center;background:linear-gradient(135deg,#183d2b,#0b6b40);font-size:64px}
 .game-info{padding:17px}.game-info h2{margin:0 0 7px}.game-info p{margin:0;color:#b9d9c7;font-size:14px}
-.go{display:inline-block;margin-top:14px;background:#31d77d;color:#062616;font-weight:800;padding:10px 16px;border-radius:10px}
-footer{text-align:center;color:#8eae9c;padding:30px 10px;font-size:13px;position:relative;z-index:1}
-.gold-rain{position:fixed;inset:-20% 0 0;pointer-events:none;z-index:3;opacity:.65;background-image:radial-gradient(circle,#ffe08a 1px,transparent 2px),radial-gradient(circle,#d9a82f 1.5px,transparent 2.5px),radial-gradient(circle,#fff1b0 1px,transparent 2px);background-size:83px 113px,137px 167px,191px 139px;background-position:0 0,40px 30px,90px 70px;animation:goldfall 12s linear infinite}
+.go{display:inline-block;margin-top:14px;background:#31d77d;color:#062616;font-weight:800;padding:10px 16px;border-radius:10px;transition:filter .2s,transform .2s}
+.game:hover .go{filter:brightness(1.08)}footer{text-align:center;color:#8eae9c;padding:30px 10px;font-size:13px}
+.gold-rain{position:fixed;inset:-20% 0 0;pointer-events:none;z-index:3;opacity:.48;background-image:radial-gradient(circle,#ffe08a 1px,transparent 2px),radial-gradient(circle,#d9a82f 1.5px,transparent 2.5px),radial-gradient(circle,#fff1b0 1px,transparent 2px);background-size:83px 113px,137px 167px,191px 139px;background-position:0 0,40px 30px,90px 70px;animation:goldfall 12s linear infinite}
 @keyframes goldfall{to{transform:translateY(30%)}}
 .modal{display:none;position:fixed;inset:0;background:#000a;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}
 .modal-box{width:min(420px,100%);background:#0d3020;border:1px solid #3b9b63;border-radius:18px;padding:22px;box-shadow:0 15px 55px #0009}
 .modal-box h2{margin:0 0 14px}.modal-box label{display:block;margin:12px 0 6px}.modal-box input{width:100%;padding:12px;border-radius:9px;border:1px solid #367c55;background:#071b13;color:white}
-.modal-box button{margin-top:14px;width:100%;padding:11px;border:0;border-radius:9px;background:#31d77d;color:#062616;font-weight:bold}.close{float:right;cursor:pointer;color:#d7f5e3}
+.modal-box button{margin-top:14px;width:100%;padding:11px;border:0;border-radius:9px;background:#31d77d;color:#062616;font-weight:bold;cursor:pointer;transition:filter .2s,transform .2s}
+.modal-box button:active{transform:scale(.985)}.close{float:right;cursor:pointer;color:#d7f5e3;padding:3px 7px}
 .small{font-size:12px;color:#a9c9b6;line-height:1.5}
-</style></head>
-<body><div class="gold-rain"></div>
-<header><div class="logo">JN STORE</div><div class="head-right"><button class="login-btn" onclick="openLogin()">ចូលគណនី</button></div></header>
+@media(max-width:520px){main{padding:20px 12px}.slide{aspect-ratio:16/7}.arrow{width:34px;height:34px;font-size:20px}.logo{font-size:21px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head><body><div class="gold-rain"></div>
+<header><div class="logo">JN STORE</div><button class="login-btn" onclick="openLogin()">ចូលគណនី</button></header>
 <main>
-<section class="hero"><div><h1>សូមស្វាគមន៍មកកាន់ JN Store</h1><p>ទិញ Robux ងាយស្រួល និងរហ័ស</p></div><div class="hero-mark">💎</div></section>
+<div class="carousel" id="carousel" aria-label="បដាផ្សព្វផ្សាយ">
+ <div class="track" id="track">
+  <div class="slide"><img src="banner1.svg" alt="JN Store Roblox banner 1"></div>
+  <div class="slide"><img src="banner2.svg" alt="JN Store Roblox banner 2"></div>
+  <div class="slide"><img src="banner3.svg" alt="JN Store Roblox banner 3"></div>
+ </div>
+ <button class="arrow prev" id="prev" aria-label="Banner មុន">‹</button>
+ <button class="arrow next" id="next" aria-label="Banner បន្ទាប់">›</button>
+ <div class="dots" id="dots"><button class="dot active" aria-label="Banner 1"></button><button class="dot" aria-label="Banner 2"></button><button class="dot" aria-label="Banner 3"></button></div>
+</div>
 <h2 class="section-title">ជ្រើសរើសហ្គេម</h2>
 <a class="game" href="roblox.html"><div class="game-art">🎮</div><div class="game-info"><h2>Roblox</h2><p>ចុចទីនេះ ដើម្បីមើលកញ្ចប់ Robux</p><span class="go">ចូលទិញ Robux →</span></div></a>
 </main><footer>© 2026 JN Store. All rights reserved.</footer>
 <div class="modal" id="loginModal" onclick="if(event.target===this)closeLogin()"><div class="modal-box"><span class="close" onclick="closeLogin()">✕</span><h2>ចូលគណនី JN Store</h2>
-<label>អ៊ីមែល ឬ ឈ្មោះគណនី</label><input placeholder="បញ្ចូលអ៊ីមែល ឬឈ្មោះគណនី">
-<label>ពាក្យសម្ងាត់</label><input type="password" placeholder="បញ្ចូលពាក្យសម្ងាត់">
-<button onclick="alert('នេះជាគំរូផ្ទាំង Login ប៉ុណ្ណោះ។ ដើម្បី Login ពិត ត្រូវភ្ជាប់ប្រព័ន្ធ Server និង Authentication។')">ចូលគណនី</button>
-<p class="small">ផ្ទាំង Login នេះជាគំរូរូបរាងប៉ុណ្ណោះ មិនទាន់ផ្ទៀងផ្ទាត់ ឬរក្សាទុកគណនីទេ។ កុំបញ្ចូលពាក្យសម្ងាត់ Roblox នៅទីនេះ។</p></div></div>
-<script>function openLogin(){document.getElementById('loginModal').classList.add('show')}function closeLogin(){document.getElementById('loginModal').classList.remove('show')}</script>
-</body></html>
+<label>អ៊ីមែល ឬ ឈ្មោះគណនី</label><input placeholder="បញ្ចូលអ៊ីមែល ឬឈ្មោះគណនី"><label>ពាក្យសម្ងាត់</label><input type="password" placeholder="បញ្ចូលពាក្យសម្ងាត់">
+<button onclick="alert('នេះជាគំរូផ្ទាំង Login ប៉ុណ្ណោះ។ ដើម្បី Login ពិត ត្រូវភ្ជាប់ប្រព័ន្ធ Server និង Authentication។')">ចូលគណនី</button><p class="small">ផ្ទាំង Login នេះជាគំរូរូបរាងប៉ុណ្ណោះ មិនទាន់ផ្ទៀងផ្ទាត់ ឬរក្សាទុកគណនីទេ។ កុំបញ្ចូលពាក្យសម្ងាត់ Roblox នៅទីនេះ។</p></div></div>
+<script>
+function openLogin(){document.getElementById('loginModal').classList.add('show')}function closeLogin(){document.getElementById('loginModal').classList.remove('show')}
+const carousel=document.getElementById('carousel'),track=document.getElementById('track'),dots=[...document.querySelectorAll('.dot')];
+let current=0,startX=0,deltaX=0,dragging=false,timer=null;
+function showSlide(n){current=(n+3)%3;track.style.transform=`translateX(-${current*100}%)`;dots.forEach((d,i)=>d.classList.toggle('active',i===current))}
+function next(){showSlide(current+1)}function prev(){showSlide(current-1)}
+function restartTimer(){clearInterval(timer);timer=setInterval(next,3000)}
+document.getElementById('next').addEventListener('click',()=>{next();restartTimer()});
+document.getElementById('prev').addEventListener('click',()=>{prev();restartTimer()});
+dots.forEach((d,i)=>d.addEventListener('click',()=>{showSlide(i);restartTimer()}));
+carousel.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;dragging=true;startX=e.clientX;deltaX=0;carousel.setPointerCapture(e.pointerId);track.style.transition='none';clearInterval(timer)});
+carousel.addEventListener('pointermove',e=>{if(!dragging)return;deltaX=e.clientX-startX;const width=carousel.clientWidth;track.style.transform=`translateX(calc(-${current*100}% + ${deltaX}px))`});
+function finishDrag(){if(!dragging)return;dragging=false;track.style.transition='transform .65s cubic-bezier(.22,.75,.25,1)';if(Math.abs(deltaX)>45){deltaX<0?next():prev()}else showSlide(current);restartTimer()}
+carousel.addEventListener('pointerup',finishDrag);carousel.addEventListener('pointercancel',finishDrag);
+restartTimer();
+</script></body></html>

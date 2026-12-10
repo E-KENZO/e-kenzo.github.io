@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
+<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#102b20"/><stop offset=".5" stop-color="#9a6a16"/><stop offset="1" stop-color="#34220a"/></linearGradient><radialGradient id="gl"><stop stop-color="#ffe8a1" stop-opacity=".65"/><stop offset="1" stop-color="#ffe8a1" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="420" rx="28" fill="url(#g)"/><circle cx="930" cy="210" r="260" fill="url(#gl)"/>
+<g fill="#ffe8a1"><path d="M930 55l20 82 82 20-82 20-20 82-20-82-82-20 82-20z"/><circle cx="1080" cy="95" r="9"/><circle cx="790" cy="310" r="7"/><circle cx="1085" cy="300" r="6"/></g>
+<g transform="translate(860 90)"><path d="M80 0l95 55v110l-95 55-95-55V55z" fill="#f7d77d" fill-opacity=".18" stroke="#ffe8a1" stroke-width="5"/><path d="M80 40l55 32v64l-55 32-55-32V72z" fill="#ffdf7d"/></g>
+<text x="75" y="165" fill="#fff4cf" font-family="Arial,sans-serif" font-size="66" font-weight="800">GOLDEN DEALS</text><text x="78" y="235" fill="#ffe5a0" font-family="Arial,sans-serif" font-size="42" font-weight="700">SPECIAL ROBUX PACKS</text><text x="80" y="300" fill="#fff0c8" font-family="Arial,sans-serif" font-size="25">Quick • Easy • Convenient</text>
+</svg>
