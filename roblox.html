@@ -35,6 +35,16 @@ input{width:100%;padding:11px;border-radius:9px;border:1px solid #367c55;backgro
 .order-summary{color:#ffe08a;font-weight:bold;margin:0 0 10px}
 .send{margin-top:15px;border:0;border-radius:10px;padding:12px;background:linear-gradient(90deg,#e5b844,#ffe69a,#d9a32c);color:#2b1b00;font-weight:900;cursor:pointer;width:100%;font-size:15px;box-shadow:0 5px 18px #d7a53644;transition:filter .2s,transform .2s,box-shadow .2s}
 .note{font-size:12px;color:#a9c9b6;line-height:1.55}
+
+.accounts-section{margin-top:30px;padding:18px;border:1px solid #236d48;border-radius:20px;background:linear-gradient(145deg,#0b2b1c,#0d3925);box-shadow:0 10px 25px #0003}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.section-heading h2{margin:0 0 5px}.section-heading p{margin:0;color:#a9c9b6;font-size:13px;line-height:1.5}.available{background:#123f2a;color:#8df3b6;border:1px solid #2c8956;padding:6px 9px;border-radius:20px;font-size:11px;white-space:nowrap}
+.account-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.account-card{padding:0;text-align:left;border:1px solid #347c55;border-radius:17px;overflow:hidden;background:linear-gradient(145deg,#183f2b,#102d20);color:white;cursor:pointer;min-width:0;box-shadow:0 7px 18px #0003}
+.account-image{width:100%;aspect-ratio:1/1;background:#17221c;overflow:hidden}.account-image img{display:block;width:100%;height:100%;object-fit:cover}
+.account-details{padding:12px}.account-details h3{margin:0 0 8px;font-size:15px;color:#fff}.account-details p{margin:4px 0;color:#b8d8c5;font-size:12px;line-height:1.45;overflow-wrap:anywhere}.account-cta{display:block;margin-top:10px;padding:9px 8px;border-radius:9px;background:#1ecb75;color:#052416;font-weight:800;font-size:12px;text-align:center}
+.account-card:active{transform:scale(.985);filter:brightness(1.08)}
+.upload-box{border:1px dashed #51b982;border-radius:12px;background:#082519;padding:12px;margin-top:5px}.upload-box input{border:0;padding:5px;background:transparent;font-size:13px}.upload-help{margin:8px 0;color:#9fdbb7;font-size:12px}.upload-box img{display:block;max-width:100%;max-height:210px;object-fit:contain;border-radius:9px;margin:10px auto 0}.file-name{font-size:12px;color:#ffe08a;margin:8px 0 0;overflow-wrap:anywhere}
+@media(max-width:390px){.accounts-section{padding:12px}.account-grid{gap:8px}.account-details{padding:9px}.account-details h3{font-size:13px}.account-details p{font-size:11px}.account-cta{font-size:11px;padding:8px 5px}.available{display:none}}
 .gold-rain{position:fixed;inset:-20% 0 0;pointer-events:none;z-index:3;opacity:.58;background-image:radial-gradient(circle,#ffe08a 1px,transparent 2px),radial-gradient(circle,#d9a82f 1.5px,transparent 2.5px),radial-gradient(circle,#fff1b0 1px,transparent 2px);background-size:83px 113px,137px 167px,191px 139px;background-position:0 0,40px 30px,90px 70px;animation:goldfall 12s linear infinite}
 @keyframes goldfall{to{transform:translateY(30%)}}
 .modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}
@@ -52,8 +62,31 @@ button{transition:filter .2s,transform .2s,background .2s}button:active{transfor
 <img class="robux-banner" src="robux-banner.png" alt="Roblox Robux top up banner">
 <section class="intro"><h1>កញ្ចប់ Robux</h1><p>ជ្រើសរើសកញ្ចប់ដែលអ្នកចង់ទិញ</p></section>
 <h2>ជ្រើសរើសកញ្ចប់</h2><div class="packages" id="packages"></div>
+<section class="accounts-section">
+ <div class="section-heading"><div><h2>អាខោនហ្គេមសម្រាប់លក់</h2><p>ចុចលើអាខោនដែលអ្នកចង់ទិញ ដើម្បីសួរតាម Telegram</p></div><span class="available">Account Shop</span></div>
+ <div class="account-grid">
+  <button class="account-card" type="button" onclick="contactAccount(0)">
+   <div class="account-image"><img src="account1.png" alt="រូបអាខោន Roblox លេខ 1"></div>
+   <div class="account-details"><h3>អាខោន Roblox លេខ 1</h3><p>កម្រិត / របស់ពិសេស៖ សូមកែព័ត៌មាន</p><p>តម្លៃ៖ សូមបញ្ចូលតម្លៃ</p><span class="account-cta">សួរទិញតាម Telegram →</span></div>
+  </button>
+  <button class="account-card" type="button" onclick="contactAccount(1)">
+   <div class="account-image"><img src="account2.png" alt="រូបអាខោន Roblox លេខ 2"></div>
+   <div class="account-details"><h3>អាខោន Roblox លេខ 2</h3><p>កម្រិត / របស់ពិសេស៖ សូមកែព័ត៌មាន</p><p>តម្លៃ៖ សូមបញ្ចូលតម្លៃ</p><span class="account-cta">សួរទិញតាម Telegram →</span></div>
+  </button>
+ </div>
+ <p class="note">រូប និងព័ត៌មានទាំងនេះជាគំរូសម្រាប់កែ។ សូមប្ដូររូប account1.png / account2.png និងអត្ថបទក្នុង roblox.html មុនផ្សព្វផ្សាយលក់។</p>
+</section>
+
 <section class="panel" id="order"><h2>បញ្ជាក់ការបញ្ជាទិញ</h2><p class="order-summary" id="chosen">សូមជ្រើសរើសកញ្ចប់</p>
 <label for="username">Roblox Username</label><input id="username" placeholder="បញ្ចូល Roblox Username">
+<label for="invoice">រូបវិក្កយបត្រ / បង្កាន់ដៃបង់ប្រាក់</label>
+<div class="upload-box">
+ <input id="invoice" type="file" accept="image/*" onchange="previewInvoice(event)">
+ <p class="upload-help">សូមជ្រើសរើសរូបវិក្កយបត្ររបស់អ្នកនៅទីនេះ</p>
+ <img id="invoicePreview" alt="Invoice preview" hidden>
+ <p id="invoiceName" class="file-name">មិនទាន់បានជ្រើសរើសរូបភាព</p>
+</div>
+
 <button class="send" onclick="sendOrder()">បន្តទៅ Telegram</button>
 <p class="note">ចុចប៊ូតុងនេះដើម្បីបើក Chat ជាមួយហាង។ Telegram នឹងបង្ហាញសារដែលបានរៀបចំជាមុន ហើយអ្នកអាចចុច Send ដោយខ្លួនឯង។</p>
 </section></main><footer>© 2026 JN Store</footer>
@@ -90,6 +123,34 @@ function sendOrder(){
  if(!selected){alert("សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន");return;}
  if(!username){alert("សូមបញ្ចូល Roblox Username");return;}
  const message=`សួស្តីបង ខ្ញុំចង់បញ្ជាទិញ Robux\nកញ្ចប់៖ ${selected.robux}\nតម្លៃ៖ ${selected.price}\nRoblox Username៖ ${username}`;
+ window.open(`${TELEGRAM_LINK}?text=${encodeURIComponent(message)}`,"_blank");
+}
+function previewInvoice(event){
+ const file=event.target.files && event.target.files[0];
+ const preview=document.getElementById("invoicePreview");
+ const name=document.getElementById("invoiceName");
+ if(!file){preview.hidden=true;preview.removeAttribute("src");name.textContent="មិនទាន់បានជ្រើសរើសរូបភាព";return;}
+ if(!file.type.startsWith("image/")){alert("សូមជ្រើសរើសឯកសាររូបភាព");event.target.value="";return;}
+ preview.src=URL.createObjectURL(file);preview.hidden=false;name.textContent="បានជ្រើសរើស៖ "+file.name;
+}
+function sendOrder(){
+ const username=document.getElementById("username").value.trim();
+ const invoice=document.getElementById("invoice").files[0];
+ if(!selected){alert("សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន");return;}
+ if(!username){alert("សូមបញ្ចូល Roblox Username");return;}
+ if(!invoice){alert("សូមដាក់រូបវិក្កយបត្រជាមុនសិន");return;}
+ const message=`សួស្តីបង ខ្ញុំចង់បញ្ជាទិញ Robux\nកញ្ចប់៖ ${selected.robux}\nតម្លៃ៖ ${selected.price}\nRoblox Username៖ ${username}\n\nខ្ញុំនឹងផ្ញើរូបវិក្កយបត្រភ្ជាប់ក្នុង Chat នេះ។`;
+ window.open(`${TELEGRAM_LINK}?text=${encodeURIComponent(message)}`,"_blank");
+ alert("Telegram នឹងបើកជាមួយសាររួចរាល់។ សូមចុច Attach ដើម្បីភ្ជាប់រូបវិក្កយបត្រ ហើយចុច Send។");
+}
+const ACCOUNTS=[
+ {title:"អាខោន Roblox លេខ 1",line1:"កម្រិត / របស់ពិសេស៖ សូមកែព័ត៌មាន",line2:"តម្លៃ៖ សូមបញ្ចូលតម្លៃ",image:"account1.png"},
+ {title:"អាខោន Roblox លេខ 2",line1:"កម្រិត / របស់ពិសេស៖ សូមកែព័ត៌មាន",line2:"តម្លៃ៖ សូមបញ្ចូលតម្លៃ",image:"account2.png"}
+];
+function contactAccount(index){
+ const account=ACCOUNTS[index];if(!account)return;
+ const imageUrl=new URL(account.image,window.location.href).href;
+ const message=`សួស្តីបង ខ្ញុំចង់ទិញអាខោនមួយនឹងបង\n\nអាខោន៖ ${account.title}\n${account.line1}\n${account.line2}\nរូបអាខោន៖ ${imageUrl}`;
  window.open(`${TELEGRAM_LINK}?text=${encodeURIComponent(message)}`,"_blank");
 }
 function openLogin(){document.getElementById("loginModal").classList.add("show")}
