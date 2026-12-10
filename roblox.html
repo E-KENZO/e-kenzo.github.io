@@ -13,12 +13,18 @@ main{max-width:1050px;margin:auto;padding:22px 16px 45px;position:relative;z-ind
 @keyframes shine{0%{left:-45%}100%{left:130%}}
 .intro h1{margin:0 0 7px;font-size:25px}.intro p{margin:0;color:#dcffea;font-size:14px}
 h2{font-size:20px;margin:0 0 13px}
-.packages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
-.pack{background:linear-gradient(145deg,#12432d,#0b2b1c);border:1px solid #247a50;border-radius:13px;padding:12px 9px;text-align:center;box-shadow:0 7px 18px #0003;position:relative;overflow:hidden;min-width:0}
-.pack h3{font-size:14px;margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.amount{font-size:clamp(17px,3.5vw,23px);font-weight:900;color:#72f3a9;white-space:nowrap}
-.price{font-size:13px;color:#d2e8da;margin:6px 0 10px}
-.pack button{width:100%;padding:8px 3px;border-radius:8px;border:1px solid #49c77e;background:#1b6540;color:#eafff1;font-size:12px;font-weight:bold;cursor:pointer}
+.packages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.pack{display:flex;align-items:center;gap:11px;background:linear-gradient(145deg,#303133,#38352c);border:1px solid #42403b;border-radius:18px;padding:12px 10px;text-align:left;box-shadow:0 7px 18px #0003;position:relative;overflow:hidden;min-width:0;min-height:106px}
+.pack-icon{width:72px;height:72px;flex:0 0 72px;border-radius:13px;overflow:hidden;background:#242528;display:grid;place-items:center}
+.pack-icon img{width:100%;height:100%;object-fit:cover;display:block}
+.pack-info{min-width:0;flex:1}
+.pack h3{font-size:clamp(13px,2.6vw,18px);margin:0 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;font-weight:800}
+.amount{font-size:clamp(16px,3.2vw,23px);font-weight:900;color:#ffd329;white-space:nowrap;line-height:1.2}
+.price{display:none}
+.pack button{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;background:transparent}
+.pack .check{position:absolute;right:8px;bottom:5px;color:#ffe28d;font-size:10px}
+.pack.selected{border:2px solid #f5cf62;background:linear-gradient(145deg,#454039,#3e382b);box-shadow:0 0 16px #e9bd4c55}
+.pack.selected .amount{color:#ffe68a}
 .pack.selected{border:2px solid #f5cf62;background:linear-gradient(145deg,#28512d,#17452b);box-shadow:0 0 16px #e9bd4c55}
 .pack.selected button{background:#f0c65a;color:#302000;border-color:#ffe28d}
 .check{display:none;color:#ffe28d;font-size:12px;margin-top:6px;font-weight:bold}.pack.selected .check{display:block}
@@ -36,7 +42,8 @@ input{width:100%;padding:11px;border-radius:9px;border:1px solid #367c55;backgro
 .modal-box h2{margin:0 0 14px}.modal-box label{display:block;margin:12px 0 6px}.modal-box input{width:100%;padding:12px;border-radius:9px;border:1px solid #367c55;background:#071b13;color:white}
 .modal-box button{margin-top:14px;width:100%;padding:11px;border:0;border-radius:9px;background:#e9c15a;color:#2c1c00;font-weight:bold}.close{float:right;cursor:pointer;color:#ffe7a1}
 footer{text-align:center;color:#8eae9c;padding:20px;font-size:13px;position:relative;z-index:1}
-@media(max-width:360px){.packages{gap:7px}.pack{padding:10px 5px}.pack h3{font-size:12px}.price{font-size:11px}.pack button{font-size:10px}}
+@media(max-width:390px){.packages{gap:8px}.pack{gap:8px;padding:9px 7px;min-height:90px;border-radius:15px}.pack-icon{width:58px;height:58px;flex-basis:58px;border-radius:11px}.pack h3{font-size:12px}.amount{font-size:16px}}
+@media(min-width:700px){.packages{grid-template-columns:repeat(3,minmax(0,1fr))}.pack{min-height:112px}}
 button{transition:filter .2s,transform .2s,background .2s}button:active{transform:scale(.98);filter:brightness(1.08)}a{transition:filter .2s}a:active{filter:brightness(1.15)}
 </style></head>
 <body><div class="gold-rain"></div>
@@ -70,7 +77,7 @@ let selected=null;
 const wrap=document.getElementById("packages");
 PACKAGES.forEach(p=>{
  const card=document.createElement("div");card.className="pack";
- card.innerHTML=`<h3>${p.name}</h3><div class="amount">${p.robux}</div><div class="price">${p.price}</div><button type="button">ជ្រើសរើស</button><div class="check">✓ បានជ្រើសរើស</div>`;
+ card.innerHTML=`<div class="pack-icon"><img src="robux-coin-icon.png" alt="Robux"></div><div class="pack-info"><h3>${p.robux}</h3><div class="amount">${p.price}</div></div><button type="button" aria-label="ជ្រើសរើស ${p.robux}"></button><div class="check">✓</div>`;
  card.querySelector("button").addEventListener("click",()=>{
   selected=p;document.querySelectorAll(".pack").forEach(x=>x.classList.remove("selected"));card.classList.add("selected");
   document.getElementById("chosen").textContent=`✓ ${p.robux} — ${p.price}`;
