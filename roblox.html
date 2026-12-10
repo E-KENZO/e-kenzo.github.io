@@ -1,76 +1,88 @@
 <!DOCTYPE html>
-<html lang="km">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="km"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JN Store | Roblox Robux</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Khmer",sans-serif;background:#071b13;color:#fff}
-header{padding:16px 5%;display:flex;justify-content:space-between;align-items:center;background:#0b2a1c;border-bottom:1px solid #1b6845;gap:12px;flex-wrap:wrap}
-.logo{font-size:23px;font-weight:900;color:#55ef9b}.back{color:#d8ffea;text-decoration:none;background:#174a31;padding:9px 13px;border-radius:9px}
-main{max-width:1050px;margin:auto;padding:24px 16px 50px}
-.intro{padding:24px;border-radius:18px;background:linear-gradient(120deg,#087c48,#0d5536);margin-bottom:24px}
-.intro h1{margin:0 0 8px}.intro p{margin:0;color:#dcffea}
-h2{font-size:22px}.packages{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
-.pack{background:#103c29;border:1px solid #247a50;border-radius:16px;padding:18px;box-shadow:0 10px 25px #0003}
-.pack h3{margin:0 0 8px;font-size:20px}.amount{font-size:27px;font-weight:900;color:#62f2a2}.price{color:#d2e8da;margin:8px 0 15px}
-button{border:0;border-radius:10px;padding:11px 15px;background:#31d77d;color:#062616;font-weight:900;cursor:pointer;width:100%;font-size:15px}
-.panel{margin-top:24px;background:#0d3020;border:1px solid #205f3e;border-radius:17px;padding:20px}
-label{display:block;margin:14px 0 7px;color:#d8f6e4}
-input,select{width:100%;padding:12px;border-radius:9px;border:1px solid #367c55;background:#071b13;color:#fff;font-size:15px}
-.note{font-size:13px;color:#a9c9b6;line-height:1.6}
-.selected{color:#65f3a4;font-weight:bold}
-footer{text-align:center;color:#8eae9c;padding:24px;font-size:13px}
-</style>
-</head>
-<body>
-<header><div class="logo">JN STORE · ROBLOX</div><a class="back" href="index.html">← ត្រឡប់ទៅទំព័រដើម</a></header>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Khmer",sans-serif;background:#071b13;color:#fff;overflow-x:hidden}
+header{padding:14px 5%;display:flex;justify-content:space-between;align-items:center;background:#0b2a1c;border-bottom:1px solid #1b6845;gap:10px;flex-wrap:wrap;position:relative;z-index:2}
+.logo{font-size:22px;font-weight:900;color:#55ef9b}.head-right{display:flex;gap:9px;align-items:center}
+.back,.login-btn{color:#e7fff0;background:#12452e;border:1px solid #4cbd7d;padding:9px 12px;border-radius:9px;text-decoration:none;font-weight:bold;cursor:pointer}
+main{max-width:1050px;margin:auto;padding:22px 16px 45px;position:relative;z-index:1}
+.intro{padding:22px;border-radius:18px;background:linear-gradient(110deg,#087c48,#0d5536);margin-bottom:21px;position:relative;overflow:hidden}
+.intro:after{content:"";position:absolute;top:-55%;left:-45%;width:23%;height:210%;background:linear-gradient(90deg,transparent,#fff8,transparent);transform:rotate(25deg);animation:shine 3.8s linear infinite}
+@keyframes shine{0%{left:-45%}100%{left:130%}}
+.intro h1{margin:0 0 7px;font-size:25px}.intro p{margin:0;color:#dcffea;font-size:14px}
+h2{font-size:20px;margin:0 0 13px}
+.packages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.pack{background:linear-gradient(145deg,#12432d,#0b2b1c);border:1px solid #247a50;border-radius:13px;padding:12px 9px;text-align:center;box-shadow:0 7px 18px #0003;position:relative;overflow:hidden;min-width:0}
+.pack h3{font-size:14px;margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amount{font-size:clamp(17px,3.5vw,23px);font-weight:900;color:#72f3a9;white-space:nowrap}
+.price{font-size:13px;color:#d2e8da;margin:6px 0 10px}
+.pack button{width:100%;padding:8px 3px;border-radius:8px;border:1px solid #49c77e;background:#1b6540;color:#eafff1;font-size:12px;font-weight:bold;cursor:pointer}
+.pack.selected{border:2px solid #f5cf62;background:linear-gradient(145deg,#28512d,#17452b);box-shadow:0 0 16px #e9bd4c55}
+.pack.selected button{background:#f0c65a;color:#302000;border-color:#ffe28d}
+.check{display:none;color:#ffe28d;font-size:12px;margin-top:6px;font-weight:bold}.pack.selected .check{display:block}
+.panel{display:none;margin-top:17px;background:#0d3020;border:1px solid #c99d37;border-radius:15px;padding:17px;animation:slideDown .35s ease}
+.panel.show{display:block}@keyframes slideDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+label{display:block;margin:12px 0 6px;color:#d8f6e4}
+input{width:100%;padding:11px;border-radius:9px;border:1px solid #367c55;background:#071b13;color:#fff;font-size:15px}
+.order-summary{color:#ffe08a;font-weight:bold;margin:0 0 10px}
+.send{margin-top:15px;border:0;border-radius:10px;padding:12px;background:linear-gradient(90deg,#e5b844,#ffe69a,#d9a32c);color:#2b1b00;font-weight:900;cursor:pointer;width:100%;font-size:15px;box-shadow:0 5px 18px #d7a53644}
+.note{font-size:12px;color:#a9c9b6;line-height:1.55}
+.gold-rain{position:fixed;inset:-20% 0 0;pointer-events:none;z-index:3;opacity:.58;background-image:radial-gradient(circle,#ffe08a 1px,transparent 2px),radial-gradient(circle,#d9a82f 1.5px,transparent 2.5px),radial-gradient(circle,#fff1b0 1px,transparent 2px);background-size:83px 113px,137px 167px,191px 139px;background-position:0 0,40px 30px,90px 70px;animation:goldfall 12s linear infinite}
+@keyframes goldfall{to{transform:translateY(30%)}}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}
+.modal-box{width:min(420px,100%);background:#0d3020;border:1px solid #c99d37;border-radius:18px;padding:22px;box-shadow:0 15px 55px #0009}
+.modal-box h2{margin:0 0 14px}.modal-box label{display:block;margin:12px 0 6px}.modal-box input{width:100%;padding:12px;border-radius:9px;border:1px solid #367c55;background:#071b13;color:white}
+.modal-box button{margin-top:14px;width:100%;padding:11px;border:0;border-radius:9px;background:#e9c15a;color:#2c1c00;font-weight:bold}.close{float:right;cursor:pointer;color:#ffe7a1}
+footer{text-align:center;color:#8eae9c;padding:20px;font-size:13px;position:relative;z-index:1}
+@media(max-width:360px){.packages{gap:7px}.pack{padding:10px 5px}.pack h3{font-size:12px}.price{font-size:11px}.pack button{font-size:10px}}
+</style></head>
+<body><div class="gold-rain"></div>
+<header><div class="logo">JN STORE · ROBLOX</div><div class="head-right"><a class="back" href="index.html">← ទំព័រដើម</a><button class="login-btn" onclick="openLogin()">ចូលគណនី</button></div></header>
 <main>
-<section class="intro"><h1>កញ្ចប់ Robux</h1><p>ជ្រើសរើសកញ្ចប់ដែលអ្នកចង់ទិញ។ អ្នកអាចកែចំនួន និងតម្លៃក្នុងកូដបាន។</p></section>
-<h2>ជ្រើសរើសកញ្ចប់</h2>
-<div class="packages" id="packages"></div>
-<section class="panel" id="order">
-<h2>ព័ត៌មានការបញ្ជាទិញ</h2>
-<p class="note">កញ្ចប់ដែលបានជ្រើស៖ <span class="selected" id="chosen">មិនទាន់ជ្រើសរើស</span></p>
-<label for="username">Roblox Username</label><input id="username" placeholder="បញ្ចូល Roblox username">
-<label for="telegram">Telegram Username ឬ លេខទូរស័ព្ទ (សម្រាប់ទាក់ទង)</label><input id="telegram" placeholder="@username">
-<button style="margin-top:18px" onclick="sendOrder()">បន្តបញ្ជាទិញតាម Telegram</button>
-<p class="note">ចំណាំ៖ ដាក់ Telegram link/username របស់ហាងនៅក្នុងអថេរ TELEGRAM_LINK ខាងក្រោម។ ការផ្ញើរូបបង្កាន់ដៃតាមតំណ Telegram អាចត្រូវភ្ជាប់រូបដោយដៃ។</p>
-</section>
-</main>
-<footer>© 2026 JN Store</footer>
+<section class="intro"><h1>កញ្ចប់ Robux</h1><p>ជ្រើសរើសកញ្ចប់ដែលអ្នកចង់ទិញ</p></section>
+<h2>ជ្រើសរើសកញ្ចប់</h2><div class="packages" id="packages"></div>
+<section class="panel" id="order"><h2>បញ្ជាក់ការបញ្ជាទិញ</h2><p class="order-summary" id="chosen">សូមជ្រើសរើសកញ្ចប់</p>
+<label for="username">Roblox Username</label><input id="username" placeholder="បញ្ចូល Roblox Username">
+<button class="send" onclick="sendOrder()">បន្តទៅ Telegram</button>
+<p class="note">ចុចប៊ូតុងនេះដើម្បីបើក Chat ជាមួយហាង។ Telegram នឹងបង្ហាញសារដែលបានរៀបចំជាមុន ហើយអ្នកអាចចុច Send ដោយខ្លួនឯង។</p>
+</section></main><footer>© 2026 JN Store</footer>
+<div class="modal" id="loginModal" onclick="if(event.target===this)closeLogin()"><div class="modal-box"><span class="close" onclick="closeLogin()">✕</span><h2>ចូលគណនី JN Store</h2>
+<label>អ៊ីមែល ឬ ឈ្មោះគណនី</label><input placeholder="បញ្ចូលអ៊ីមែល ឬឈ្មោះគណនី">
+<label>ពាក្យសម្ងាត់</label><input type="password" placeholder="បញ្ចូលពាក្យសម្ងាត់">
+<button onclick="alert('នេះជាគំរូផ្ទាំង Login ប៉ុណ្ណោះ។ ដើម្បី Login ពិត ត្រូវភ្ជាប់ប្រព័ន្ធ Server និង Authentication។')">ចូលគណនី</button>
+<p class="note">ផ្ទាំងនេះជាគំរូរូបរាងប៉ុណ្ណោះ មិនទាន់មានប្រព័ន្ធគណនីពិតទេ។ កុំបញ្ចូលពាក្យសម្ងាត់ Roblox នៅទីនេះ។</p></div></div>
 <script>
-// កែតែកន្លែងនេះ ដើម្បីប្ដូរកញ្ចប់ និងតម្លៃ
-const PACKAGES = [
-  {name:"Starter", robux:"100 Robux", price:"$1.00"},
-  {name:"Basic", robux:"400 Robux", price:"$4.00"},
-  {name:"Popular", robux:"800 Robux", price:"$8.00"},
-  {name:"Premium", robux:"1,700 Robux", price:"$17.00"}
+// កែចំនួន Robux និងតម្លៃនៅទីនេះ
+const PACKAGES=[
+ {name:"Starter",robux:"100 Robux",price:"$1.00"},
+ {name:"Basic",robux:"400 Robux",price:"$4.00"},
+ {name:"Popular",robux:"800 Robux",price:"$8.00"},
+ {name:"Premium",robux:"1,700 Robux",price:"$17.00"},
+ {name:"Mega",robux:"4,500 Robux",price:"$45.00"},
+ {name:"Ultra",robux:"10,000 Robux",price:"$100.00"}
 ];
-// ប្ដូរទៅ Telegram របស់ហាងអ្នក ឧ. https://t.me/YourUsername
-const TELEGRAM_LINK = "https://t.me/";
-
-let selected = null;
-const wrap = document.getElementById("packages");
-PACKAGES.forEach((p,i)=>{
-  const card=document.createElement("div"); card.className="pack";
-  card.innerHTML=`<h3>${p.name}</h3><div class="amount">${p.robux}</div><div class="price">តម្លៃ៖ ${p.price}</div><button type="button">ជ្រើសរើសកញ្ចប់នេះ</button>`;
-  card.querySelector("button").addEventListener("click",()=>{
-    selected=p; document.getElementById("chosen").textContent=`${p.robux} — ${p.price}`;
-    document.getElementById("order").scrollIntoView({behavior:"smooth"});
-  });
-  wrap.appendChild(card);
+const TELEGRAM_LINK="https://t.me/rbeab_serj";
+let selected=null;
+const wrap=document.getElementById("packages");
+PACKAGES.forEach(p=>{
+ const card=document.createElement("div");card.className="pack";
+ card.innerHTML=`<h3>${p.name}</h3><div class="amount">${p.robux}</div><div class="price">${p.price}</div><button type="button">ជ្រើសរើស</button><div class="check">✓ បានជ្រើសរើស</div>`;
+ card.querySelector("button").addEventListener("click",()=>{
+  selected=p;document.querySelectorAll(".pack").forEach(x=>x.classList.remove("selected"));card.classList.add("selected");
+  document.getElementById("chosen").textContent=`✓ ${p.robux} — ${p.price}`;
+  const panel=document.getElementById("order");panel.classList.add("show");panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+ });
+ wrap.appendChild(card);
 });
 function sendOrder(){
-  const username=document.getElementById("username").value.trim();
-  const contact=document.getElementById("telegram").value.trim();
-  if(!selected){alert("សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន");return;}
-  if(!username){alert("សូមបញ្ចូល Roblox Username");return;}
-  const message=`សួស្តីបង ខ្ញុំចង់បញ្ជាទិញ Robux\\nកញ្ចប់៖ ${selected.robux}\\nតម្លៃ៖ ${selected.price}\\nRoblox Username៖ ${username}\\nទំនាក់ទំនង៖ ${contact}`;
-  const url=TELEGRAM_LINK + (@rbeab_serj("/") ? "" : "");
-  window.open(url, "_blank");
-  alert("សូមផ្ញើព័ត៌មានបញ្ជាទិញទៅ Telegram ហើយភ្ជាប់រូបបង្កាន់ដៃដោយដៃ។\\n\\n"+message);
+ const username=document.getElementById("username").value.trim();
+ if(!selected){alert("សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន");return;}
+ if(!username){alert("សូមបញ្ចូល Roblox Username");return;}
+ const message=`សួស្តីបង ខ្ញុំចង់បញ្ជាទិញ Robux\nកញ្ចប់៖ ${selected.robux}\nតម្លៃ៖ ${selected.price}\nRoblox Username៖ ${username}`;
+ window.open(`${TELEGRAM_LINK}?text=${encodeURIComponent(message)}`,"_blank");
 }
-</script>
-</body>
-</html>
+function openLogin(){document.getElementById("loginModal").classList.add("show")}
+function closeLogin(){document.getElementById("loginModal").classList.remove("show")}
+</script></body></html>

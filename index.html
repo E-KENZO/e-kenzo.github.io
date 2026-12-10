@@ -1,35 +1,44 @@
 <!DOCTYPE html>
 <html lang="km">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JN Store | Home</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Khmer",sans-serif;background:#071b13;color:#fff}
-header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;background:#0b2a1c;border-bottom:1px solid #1b6845}
-.logo{font-size:25px;font-weight:900;color:#55ef9b}.tag{color:#b5d9c5;font-size:13px}
-main{max-width:1050px;margin:auto;padding:28px 18px}
-.hero{min-height:190px;border-radius:22px;padding:35px 28px;background:linear-gradient(120deg,#087c48,#12b76a,#064b32);display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 15px 40px #0005}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Khmer",sans-serif;background:#071b13;color:#fff;overflow-x:hidden}
+header{padding:16px 5%;display:flex;justify-content:space-between;align-items:center;background:#0b2a1c;border-bottom:1px solid #1b6845;position:relative;z-index:2}
+.logo{font-size:24px;font-weight:900;color:#55ef9b}.head-right{display:flex;align-items:center;gap:12px}
+.login-btn,.back{border:1px solid #4cbd7d;color:#e7fff0;background:#12452e;padding:9px 13px;border-radius:10px;font-weight:bold;cursor:pointer;text-decoration:none}
+main{max-width:1050px;margin:auto;padding:28px 18px;position:relative;z-index:1}
+.hero{min-height:190px;border-radius:22px;padding:35px 28px;background:linear-gradient(120deg,#087c48,#12b76a,#064b32);display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 15px 40px #0005;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;top:-50%;left:-45%;width:25%;height:200%;background:linear-gradient(90deg,transparent,#ffffff55,transparent);transform:rotate(25deg);animation:shine 4s linear infinite}
+@keyframes shine{0%{left:-45%}100%{left:130%}}
 .hero h1{font-size:clamp(26px,5vw,42px);margin:0 0 10px}.hero p{margin:0;color:#e1ffed}.hero-mark{font-size:76px}
 .section-title{margin:34px 0 16px;font-size:23px}
 .game{display:block;text-decoration:none;color:white;max-width:330px;background:#103c29;border:1px solid #247a50;border-radius:20px;overflow:hidden;transition:.2s;box-shadow:0 12px 28px #0004}
 .game:hover{transform:translateY(-5px);border-color:#61f5a2}
-.game-art{height:170px;display:grid;place-items:center;background:linear-gradient(135deg,#183d2b,#0b6b40);font-size:64px}
-.game-info{padding:18px}.game-info h2{margin:0 0 7px}.game-info p{margin:0;color:#b9d9c7;font-size:14px}
-.go{display:inline-block;margin-top:15px;background:#31d77d;color:#062616;font-weight:800;padding:10px 16px;border-radius:10px}
-footer{text-align:center;color:#8eae9c;padding:30px 10px;font-size:13px}
-</style>
-</head>
-<body>
-<header><div class="logo">JN STORE</div><div class="tag">Game Top Up Store</div></header>
+.game-art{height:155px;display:grid;place-items:center;background:linear-gradient(135deg,#183d2b,#0b6b40);font-size:64px}
+.game-info{padding:17px}.game-info h2{margin:0 0 7px}.game-info p{margin:0;color:#b9d9c7;font-size:14px}
+.go{display:inline-block;margin-top:14px;background:#31d77d;color:#062616;font-weight:800;padding:10px 16px;border-radius:10px}
+footer{text-align:center;color:#8eae9c;padding:30px 10px;font-size:13px;position:relative;z-index:1}
+.gold-rain{position:fixed;inset:-20% 0 0;pointer-events:none;z-index:3;opacity:.65;background-image:radial-gradient(circle,#ffe08a 1px,transparent 2px),radial-gradient(circle,#d9a82f 1.5px,transparent 2.5px),radial-gradient(circle,#fff1b0 1px,transparent 2px);background-size:83px 113px,137px 167px,191px 139px;background-position:0 0,40px 30px,90px 70px;animation:goldfall 12s linear infinite}
+@keyframes goldfall{to{transform:translateY(30%)}}
+.modal{display:none;position:fixed;inset:0;background:#000a;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}
+.modal-box{width:min(420px,100%);background:#0d3020;border:1px solid #3b9b63;border-radius:18px;padding:22px;box-shadow:0 15px 55px #0009}
+.modal-box h2{margin:0 0 14px}.modal-box label{display:block;margin:12px 0 6px}.modal-box input{width:100%;padding:12px;border-radius:9px;border:1px solid #367c55;background:#071b13;color:white}
+.modal-box button{margin-top:14px;width:100%;padding:11px;border:0;border-radius:9px;background:#31d77d;color:#062616;font-weight:bold}.close{float:right;cursor:pointer;color:#d7f5e3}
+.small{font-size:12px;color:#a9c9b6;line-height:1.5}
+</style></head>
+<body><div class="gold-rain"></div>
+<header><div class="logo">JN STORE</div><div class="head-right"><button class="login-btn" onclick="openLogin()">ចូលគណនី</button></div></header>
 <main>
 <section class="hero"><div><h1>សូមស្វាគមន៍មកកាន់ JN Store</h1><p>ទិញ Robux ងាយស្រួល និងរហ័ស</p></div><div class="hero-mark">💎</div></section>
 <h2 class="section-title">ជ្រើសរើសហ្គេម</h2>
-<a class="game" href="roblox.html">
-  <div class="game-art">🎮</div>
-  <div class="game-info"><h2>Roblox</h2><p>ចុចទីនេះ ដើម្បីមើលកញ្ចប់ Robux</p><span class="go">ចូលទិញ Robux →</span></div>
-</a>
-</main>
-<footer>© 2026 JN Store. All rights reserved.</footer>
-</body>
-</html>
+<a class="game" href="roblox.html"><div class="game-art">🎮</div><div class="game-info"><h2>Roblox</h2><p>ចុចទីនេះ ដើម្បីមើលកញ្ចប់ Robux</p><span class="go">ចូលទិញ Robux →</span></div></a>
+</main><footer>© 2026 JN Store. All rights reserved.</footer>
+<div class="modal" id="loginModal" onclick="if(event.target===this)closeLogin()"><div class="modal-box"><span class="close" onclick="closeLogin()">✕</span><h2>ចូលគណនី JN Store</h2>
+<label>អ៊ីមែល ឬ ឈ្មោះគណនី</label><input placeholder="បញ្ចូលអ៊ីមែល ឬឈ្មោះគណនី">
+<label>ពាក្យសម្ងាត់</label><input type="password" placeholder="បញ្ចូលពាក្យសម្ងាត់">
+<button onclick="alert('នេះជាគំរូផ្ទាំង Login ប៉ុណ្ណោះ។ ដើម្បី Login ពិត ត្រូវភ្ជាប់ប្រព័ន្ធ Server និង Authentication។')">ចូលគណនី</button>
+<p class="small">ផ្ទាំង Login នេះជាគំរូរូបរាងប៉ុណ្ណោះ មិនទាន់ផ្ទៀងផ្ទាត់ ឬរក្សាទុកគណនីទេ។ កុំបញ្ចូលពាក្យសម្ងាត់ Roblox នៅទីនេះ។</p></div></div>
+<script>function openLogin(){document.getElementById('loginModal').classList.add('show')}function closeLogin(){document.getElementById('loginModal').classList.remove('show')}</script>
+</body></html>
