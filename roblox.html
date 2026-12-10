@@ -147,12 +147,7 @@ const ACCOUNTS=[
  {title:"អាខោន Roblox លេខ 1",line1:"កម្រិត / របស់ពិសេស៖ សូមកែព័ត៌មាន",line2:"តម្លៃ៖ សូមបញ្ចូលតម្លៃ",image:"account1.png"},
  {title:"អាខោន Roblox លេខ 2",line1:"កម្រិត / របស់ពិសេស៖ សូមកែព័ត៌មាន",line2:"តម្លៃ៖ សូមបញ្ចូលតម្លៃ",image:"account2.png"}
 ];
-function contactAccount(index){
- const account=ACCOUNTS[index];if(!account)return;
- const imageUrl=new URL(account.image,window.location.href).href;
- const message=`សួស្តីបង ខ្ញុំចង់ទិញអាខោនមួយនឹងបង\n\nអាខោន៖ ${account.title}\n${account.line1}\n${account.line2}\nរូបអាខោន៖ ${imageUrl}`;
- window.open(`${TELEGRAM_LINK}?text=${encodeURIComponent(message)}`,"_blank");
-}
+ 
 function openLogin(){document.getElementById("loginModal").classList.add("show")}
 function closeLogin(){document.getElementById("loginModal").classList.remove("show")}
 </script></body></html>
