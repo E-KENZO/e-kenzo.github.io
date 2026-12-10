@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
-<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#082d3b"/><stop offset=".5" stop-color="#087c83"/><stop offset="1" stop-color="#071d2a"/></linearGradient><radialGradient id="gl"><stop stop-color="#a5f8ff" stop-opacity=".5"/><stop offset="1" stop-color="#a5f8ff" stop-opacity="0"/></radialGradient></defs>
-<rect width="1200" height="420" rx="28" fill="url(#g)"/><circle cx="930" cy="200" r="260" fill="url(#gl)"/>
-<g transform="translate(850 65)" fill="none" stroke="#c5fbff" stroke-width="7"><path d="M80 0l80 45v90l-80 45-80-45V45z"/><path d="M80 40l43 25v50l-43 25-43-25V65z" fill="#c5fbff" fill-opacity=".16"/><path d="M80 40v100M37 65l86 50M123 65l-86 50" stroke-width="4"/></g>
-<g fill="#c5fbff"><circle cx="760" cy="80" r="7"/><circle cx="1080" cy="320" r="9"/><circle cx="1085" cy="95" r="5"/></g>
-<text x="75" y="165" fill="#efffff" font-family="Arial,sans-serif" font-size="66" font-weight="800">WELCOME TO JN</text><text x="78" y="235" fill="#bffaff" font-family="Arial,sans-serif" font-size="42" font-weight="700">YOUR ROBUX STORE</text><text x="80" y="300" fill="#d5fcff" font-family="Arial,sans-serif" font-size="25">Find a package that fits you</text>
-</svg>
