@@ -36,33 +36,19 @@ input{width:100%;padding:11px;border-radius:9px;border:1px solid #367c55;backgro
 .send{margin-top:15px;border:0;border-radius:10px;padding:12px;background:linear-gradient(90deg,#e5b844,#ffe69a,#d9a32c);color:#2b1b00;font-weight:900;cursor:pointer;width:100%;font-size:15px;box-shadow:0 5px 18px #d7a53644;transition:filter .2s,transform .2s,box-shadow .2s}
 .note{font-size:12px;color:#a9c9b6;line-height:1.55}
 
-.accounts-section{margin-top:30px;padding:18px;border:1px solid #236d48;border-radius:20px;background:linear-gradient(145deg,#0b2b1c,#0d3925);box-shadow:0 10px 25px #0003}
-.section-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.section-heading h2{margin:0 0 5px}.section-heading p{margin:0;color:#a9c9b6;font-size:13px;line-height:1.5}.available{background:#123f2a;color:#8df3b6;border:1px solid #2c8956;padding:6px 9px;border-radius:20px;font-size:11px;white-space:nowrap}
-.account-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.account-card{padding:0;text-align:left;border:1px solid #347c55;border-radius:17px;overflow:hidden;background:linear-gradient(145deg,#183f2b,#102d20);color:white;cursor:pointer;min-width:0;box-shadow:0 7px 18px #0003}
-.account-image{width:100%;aspect-ratio:1/1;background:#17221c;overflow:hidden}.account-image img{display:block;width:100%;height:100%;object-fit:cover}
-.account-details{padding:12px}.account-details h3{margin:0 0 8px;font-size:15px;color:#fff}.account-details p{margin:4px 0;color:#b8d8c5;font-size:12px;line-height:1.45;overflow-wrap:anywhere}.account-cta{display:block;margin-top:10px;padding:9px 8px;border-radius:9px;background:#1ecb75;color:#052416;font-weight:800;font-size:12px;text-align:center}
-.account-card:active{transform:scale(.985);filter:brightness(1.08)}
-.upload-box{border:1px dashed #51b982;border-radius:12px;background:#082519;padding:12px;margin-top:5px}.upload-box input{border:0;padding:5px;background:transparent;font-size:13px}.upload-help{margin:8px 0;color:#9fdbb7;font-size:12px}.upload-box img{display:block;max-width:100%;max-height:210px;object-fit:contain;border-radius:9px;margin:10px auto 0}.file-name{font-size:12px;color:#ffe08a;margin:8px 0 0;overflow-wrap:anywhere}
-@media(max-width:390px){.accounts-section{padding:12px}.account-grid{gap:8px}.account-details{padding:9px}.account-details h3{font-size:13px}.account-details p{font-size:11px}.account-cta{font-size:11px;padding:8px 5px}.available{display:none}}
-
-.checkout-step{margin-top:14px}.checkout-step[hidden]{display:none}
-.verified-info{margin-top:14px;padding:13px;border:1px solid #3c9d68;border-radius:12px;background:#0a291b;color:#e6fff0}
-.verified-info p{margin:6px 0;overflow-wrap:anywhere}
-.qr-frame{margin:14px auto;padding:12px;max-width:320px;min-height:180px;border:1px dashed #51b982;border-radius:14px;background:#082519;display:grid;place-items:center}
-.qr-frame img{display:block;max-width:100%;max-height:320px;object-fit:contain;border-radius:8px}
-.notice-box{margin-top:15px;padding:13px;border:1px solid #c99d37;border-radius:12px;background:#302711;color:#ffe7a1;line-height:1.65}
-.notice-box p{margin:6px 0 0;font-size:13px}
-.gold-rain{position:fixed;inset:-20% 0 0;pointer-events:none;z-index:3;opacity:.58;background-image:radial-gradient(circle,#ffe08a 1px,transparent 2px),radial-gradient(circle,#d9a82f 1.5px,transparent 2.5px),radial-gradient(circle,#fff1b0 1px,transparent 2px);background-size:83px 113px,137px 167px,191px 139px;background-position:0 0,40px 30px,90px 70px;animation:goldfall 12s linear infinite}
-@keyframes goldfall{to{transform:translateY(30%)}}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}
-.modal-box{width:min(420px,100%);background:#0d3020;border:1px solid #c99d37;border-radius:18px;padding:22px;box-shadow:0 15px 55px #0009}
-.modal-box h2{margin:0 0 14px}.modal-box label{display:block;margin:12px 0 6px}.modal-box input{width:100%;padding:12px;border-radius:9px;border:1px solid #367c55;background:#071b13;color:white}
-.modal-box button{margin-top:14px;width:100%;padding:11px;border:0;border-radius:9px;background:#e9c15a;color:#2c1c00;font-weight:bold}.close{float:right;cursor:pointer;color:#ffe7a1}
-footer{text-align:center;color:#8eae9c;padding:20px;font-size:13px;position:relative;z-index:1}
 @media(max-width:390px){.packages{gap:8px}.pack{gap:8px;padding:9px 7px;min-height:90px;border-radius:15px}.pack-icon{width:58px;height:58px;flex-basis:58px;border-radius:11px}.pack h3{font-size:12px}.amount{font-size:16px}}
 @media(min-width:700px){.packages{grid-template-columns:repeat(3,minmax(0,1fr))}.pack{min-height:112px}}
 button{transition:filter .2s,transform .2s,background .2s}button:active{transform:scale(.98);filter:brightness(1.08)}a{transition:filter .2s}a:active{filter:brightness(1.15)}
+
+.google-box{text-align:center;background:radial-gradient(circle at top,#174d39,#0b241b 72%);border:1px solid #56d99a}
+.google-mark{width:58px;height:58px;margin:8px auto 14px;border-radius:18px;background:#fff;color:#4285f4;display:grid;place-items:center;font-size:36px;font-weight:900;box-shadow:0 8px 28px #0005}
+.google-sub{color:#c9e8d7;margin:0 0 18px}.google-button-wrap{display:flex;justify-content:center;margin:16px 0}
+.google-demo{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:13px 16px;border-radius:12px;background:#fff;color:#30343b;font-weight:700;border:1px solid #dadce0;cursor:pointer;box-shadow:0 5px 18px #0003}
+.g-icon{font-size:21px;font-weight:900;color:#4285f4}.google-help{font-size:12px;line-height:1.6;color:#a9c9b6}
+.page-loader{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;gap:15px;align-items:center;justify-content:center;background:#04150ff2;backdrop-filter:blur(8px);color:#e8fff1;font-weight:700;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.page-loader.show{opacity:1;visibility:visible}.loader-orbit{width:48px;height:48px;border:4px solid #ffffff25;border-top-color:#42e795;border-right-color:#f5cf62;border-radius:50%;animation:spin .75s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+button,a,.pack,.send{transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .28s,box-shadow .28s}
 </style></head>
 <body><div class="gold-rain"></div>
 <header><div class="logo">JN STORE · ROBLOX</div><div class="head-right"><a class="back" href="index.html">← ទំព័រដើម</a><button class="login-btn" onclick="openLogin()">ចូលគណនី</button></div></header>
@@ -70,21 +56,6 @@ button{transition:filter .2s,transform .2s,background .2s}button:active{transfor
 <img class="robux-banner" src="robux-banner.png" alt="Roblox Robux top up banner">
 <section class="intro"><h1>កញ្ចប់ Robux</h1><p>ជ្រើសរើសកញ្ចប់ដែលអ្នកចង់ទិញ</p></section>
 <h2>ជ្រើសរើសកញ្ចប់</h2><div class="packages" id="packages"></div>
-<section class="accounts-section">
- <div class="section-heading"><div><h2>អាខោនហ្គេមសម្រាប់លក់</h2><p>ចុចលើអាខោនដែលអ្នកចង់ទិញ ដើម្បីសួរតាម Telegram</p></div><span class="available">Account Shop</span></div>
- <div class="account-grid">
-  <button class="account-card" type="button" onclick="contactAccount(0)">
-   <div class="account-image"><img src="account1.png" alt="រូបអាខោន Roblox លេខ 1"></div>
-   <div class="account-details"><h3>អាខោន Roblox លេខ 1</h3><p>កម្រិត / របស់ពិសេស៖ សូមកែព័ត៌មាន</p><p>តម្លៃ៖ សូមបញ្ចូលតម្លៃ</p><span class="account-cta">សួរទិញតាម Telegram →</span></div>
-  </button>
-  <button class="account-card" type="button" onclick="contactAccount(1)">
-   <div class="account-image"><img src="account2.png" alt="រូបអាខោន Roblox លេខ 2"></div>
-   <div class="account-details"><h3>អាខោន Roblox លេខ 2</h3><p>កម្រិត / របស់ពិសេស៖ សូមកែព័ត៌មាន</p><p>តម្លៃ៖ សូមបញ្ចូលតម្លៃ</p><span class="account-cta">សួរទិញតាម Telegram →</span></div>
-  </button>
- </div>
- <p class="note">រូប និងព័ត៌មានទាំងនេះជាគំរូសម្រាប់កែ។ សូមប្ដូររូប account1.png / account2.png និងអត្ថបទក្នុង roblox.html មុនផ្សព្វផ្សាយលក់។</p>
-</section>
-
 <section class="panel" id="order">
 <h2>បញ្ជាក់ការបញ្ជាទិញ</h2>
 <p class="order-summary" id="chosen">សូមជ្រើសរើសកញ្ចប់ Robux</p>
@@ -113,12 +84,10 @@ button{transition:filter .2s,transform .2s,background .2s}button:active{transfor
  <button class="send" type="button" onclick="acknowledgeAndOpenTelegram()">យល់ព្រម</button>
 </div>
 </section></main><footer>© 2026 JN Store</footer>
-<div class="modal" id="loginModal" onclick="if(event.target===this)closeLogin()"><div class="modal-box"><span class="close" onclick="closeLogin()">✕</span><h2>ចូលគណនី JN Store</h2>
-<label>អ៊ីមែល ឬ ឈ្មោះគណនី</label><input placeholder="បញ្ចូលអ៊ីមែល ឬឈ្មោះគណនី">
-<label>ពាក្យសម្ងាត់</label><input type="password" placeholder="បញ្ចូលពាក្យសម្ងាត់">
-<button onclick="alert('នេះជាគំរូផ្ទាំង Login ប៉ុណ្ណោះ។ ដើម្បី Login ពិត ត្រូវភ្ជាប់ប្រព័ន្ធ Server និង Authentication។')">ចូលគណនី</button>
-<p class="note">ផ្ទាំងនេះជាគំរូរូបរាងប៉ុណ្ណោះ មិនទាន់មានប្រព័ន្ធគណនីពិតទេ។ កុំបញ្ចូលពាក្យសម្ងាត់ Roblox នៅទីនេះ។</p></div></div>
-<script>
+<div class="modal" id="loginModal" onclick="if(event.target===this)closeLogin()"><div class="modal-box google-box"><button class="close" type="button" onclick="closeLogin()" aria-label="បិទ">✕</button><div class="google-mark">G</div><h2>ចូលគណនី JN Store</h2><p class="google-sub">បន្តដោយប្រើគណនី Google របស់អ្នក</p><div id="googleButton" class="google-button-wrap"><button class="google-demo" type="button" onclick="googleSetupMessage()"><span class="g-icon">G</span> Sign in with Google</button></div><p class="google-help" id="googleHelp">ការចូលប្រើ Google ពិតប្រាកដត្រូវការកំណត់ Google OAuth Client ID និង Server សម្រាប់ផ្ទៀងផ្ទាត់។ គេហទំព័រនេះមិនស្នើសុំពាក្យសម្ងាត់ Google របស់អ្នកទេ។</p></div></div>
+<div class="page-loader" id="pageLoader" aria-live="polite"><div class="loader-orbit"></div><span>កំពុងបន្ត...</span></div>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script><script>
 // កែចំនួន Robux និងតម្លៃនៅទីនេះ
 const PACKAGES=[
  {name:"Starter",robux:"100 Robux",price:"$1.00"},
@@ -161,12 +130,11 @@ function acknowledgeAndOpenTelegram(){
  if(!username){alert("សូមបញ្ចូល Roblox Username ជាមុនសិន។");return;}
  if(!selected){alert("សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន។");return;}
  const message=`សួស្តីបង ខ្ញុំចង់បញ្ជាទិញ Robux។\nកញ្ចប់៖ ${selected.robux}\nតម្លៃ៖ ${selected.price}\nRoblox Username៖ ${username}\n\nខ្ញុំបានស្កេន QR រួចហើយ។ ខ្ញុំនឹងភ្ជាប់រូបវិក្កយបត្រក្នុង Chat នេះ។`;
- window.open(`${TELEGRAM_LINK}?text=${encodeURIComponent(message)}`,"_blank","noopener");
-}
-function contactAccount(number){
- const message=`សួស្តីបង ខ្ញុំចង់ទិញអាខោន Roblox លេខ ${number+1} បង។`;
- window.open(`${TELEGRAM_LINK}?text=${encodeURIComponent(message)}`,"_blank","noopener");
+ showPageLoader();setTimeout(()=>{window.open(`${TELEGRAM_LINK}?text=${encodeURIComponent(message)}`,"_blank","noopener");document.getElementById("pageLoader").classList.remove("show")},1000);
 }
 function openLogin(){document.getElementById("loginModal").classList.add("show")}
 function closeLogin(){document.getElementById("loginModal").classList.remove("show")}
+function googleSetupMessage(){document.getElementById("googleHelp").textContent="សូមកំណត់ GOOGLE_CLIENT_ID ក្នុង Google Cloud Console និងភ្ជាប់ Server ដើម្បីផ្ទៀងផ្ទាត់ Google Sign-In។ មិនត្រូវប្រមូល ឬរក្សាទុកពាក្យសម្ងាត់ Google ទេ។"}
+function showPageLoader(){document.getElementById("pageLoader").classList.add("show")}
+document.querySelectorAll('a[href]').forEach(link=>{link.addEventListener('click',function(e){const href=this.getAttribute('href');if(!href||href.startsWith('#')||href.startsWith('javascript:')||this.target==='_blank')return;e.preventDefault();showPageLoader();setTimeout(()=>location.href=href,1000)})});
 </script></body></html>
