@@ -1,90 +1,42 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="km"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JN Store | Home</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a25"><title>JN Store | Game Top Up</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Arial,"Noto Sans Khmer",sans-serif;background:#071b13;color:#fff;overflow-x:hidden}
-button,a,input{font:inherit}
-button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #f4d16f;outline-offset:3px}
-header{padding:16px 5%;display:flex;justify-content:space-between;align-items:center;background:#0b2a1c;border-bottom:1px solid #1b6845;position:relative;z-index:2}
-.logo{font-size:24px;font-weight:900;color:#55ef9b}.login-btn{border:1px solid #4cbd7d;color:#e7fff0;background:#12452e;padding:9px 13px;border-radius:10px;font-weight:bold;cursor:pointer;transition:background .22s,transform .22s,box-shadow .22s}
-.login-btn:hover{background:#1b6540;box-shadow:0 0 16px #45e98b33}.login-btn:active{transform:scale(.97)}
-main{max-width:1050px;margin:auto;padding:26px 18px;position:relative;z-index:1}
-.carousel{position:relative;overflow:hidden;border-radius:22px;box-shadow:0 15px 40px #0006;touch-action:pan-y;user-select:none}
-.track{display:flex;transition:transform .65s cubic-bezier(.22,.75,.25,1);will-change:transform}
-.slide{flex:0 0 100%;width:100%;aspect-ratio:1200/420;background:#0d5536}
-.slide img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid #ffffff70;border-radius:50%;background:#071b13aa;color:white;font-size:25px;cursor:pointer;display:grid;place-items:center;transition:background .2s,transform .2s,box-shadow .2s;backdrop-filter:blur(5px)}
-.arrow:hover{background:#0c7445;box-shadow:0 0 18px #9affc466}.arrow:active{transform:translateY(-50%) scale(.92)}
-.prev{left:13px}.next{right:13px}
-.dots{position:absolute;bottom:13px;left:0;right:0;display:flex;justify-content:center;gap:8px}
-.dot{width:9px;height:9px;border:0;border-radius:99px;background:#ffffff88;padding:0;cursor:pointer;transition:width .3s,background .3s}
-.dot.active{width:26px;background:#ffe08a}
-.section-title{margin:32px 0 16px;font-size:23px}
-.game{display:flex;flex-direction:column;align-items:stretch;text-decoration:none;color:#18212b;width:min(100%,230px);background:linear-gradient(180deg,#fff 0%,#fff 78%,#fff8fc 100%);border:1px solid #f5dce9;border-radius:28px;overflow:hidden;padding:10px;transition:transform .25s ease,border-color .25s,box-shadow .25s;box-shadow:0 12px 28px #0003}
-.game:hover{transform:translateY(-4px);border-color:#f3b9d5;box-shadow:0 15px 32px #0005,0 0 18px #ffb5d522}
-.game:active{transform:scale(.985)}
-.game-art{width:100%;aspect-ratio:1/1;min-height:0;display:grid;place-items:center;background:#22252e;border-radius:23px;overflow:hidden}.game-art img{display:block;width:100%;height:100%;object-fit:cover}.game-info{padding:12px 7px 7px;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;min-width:0}.game-info h2{font-size:17px;color:#18212b;margin:0 0 7px;font-weight:800}.game-info p{display:none}.go{display:none}
-.game-rating{display:flex;align-items:center;justify-content:center;gap:6px;color:#526071;font-size:13px;margin:0 0 2px}.game-rating .star{color:#f7b928;font-size:16px}.game-rating .new{color:#8b95a3;border-left:1px solid #d9dfe7;padding-left:7px}footer{text-align:center;color:#8eae9c;padding:30px 10px;font-size:13px}
-.gold-rain{position:fixed;inset:-20% 0 0;pointer-events:none;z-index:3;opacity:.48;background-image:radial-gradient(circle,#ffe08a 1px,transparent 2px),radial-gradient(circle,#d9a82f 1.5px,transparent 2.5px),radial-gradient(circle,#fff1b0 1px,transparent 2px);background-size:83px 113px,137px 167px,191px 139px;background-position:0 0,40px 30px,90px 70px;animation:goldfall 12s linear infinite}
-@keyframes goldfall{to{transform:translateY(30%)}}
-.modal{display:none;position:fixed;inset:0;background:#000a;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}
-.modal-box{width:min(420px,100%);background:#0d3020;border:1px solid #3b9b63;border-radius:18px;padding:22px;box-shadow:0 15px 55px #0009}
-.modal-box h2{margin:0 0 14px}.modal-box label{display:block;margin:12px 0 6px}.modal-box input{width:100%;padding:12px;border-radius:9px;border:1px solid #367c55;background:#071b13;color:white}
-.modal-box button{margin-top:14px;width:100%;padding:11px;border:0;border-radius:9px;background:#31d77d;color:#062616;font-weight:bold;cursor:pointer;transition:filter .2s,transform .2s}
-.modal-box button:active{transform:scale(.985)}.close{float:right;cursor:pointer;color:#d7f5e3;padding:3px 7px}
-.small{font-size:12px;color:#a9c9b6;line-height:1.5}
-@media(max-width:520px){main{padding:20px 12px}.slide{aspect-ratio:16/7}.arrow{width:34px;height:34px;font-size:20px}.logo{font-size:21px}.game{width:min(48%,230px);min-width:160px;border-radius:25px;padding:9px}.game-art{border-radius:20px}.game-info{padding:11px 5px 5px}.game-info h2{font-size:16px}.game-rating{font-size:12px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
-
-.google-box{text-align:center;background:radial-gradient(circle at top,#174d39,#0b241b 72%);border:1px solid #56d99a}
-.google-mark{width:58px;height:58px;margin:8px auto 14px;border-radius:18px;background:#fff;color:#4285f4;display:grid;place-items:center;font-size:36px;font-weight:900;box-shadow:0 8px 28px #0005}
-.google-sub{color:#c9e8d7;margin:0 0 18px}.google-button-wrap{display:flex;justify-content:center;margin:16px 0}
-.google-demo{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:13px 16px;border-radius:12px;background:#fff;color:#30343b;font-weight:700;border:1px solid #dadce0;cursor:pointer;box-shadow:0 5px 18px #0003}
-.g-icon{font-size:21px;font-weight:900;color:#4285f4}.google-help{font-size:12px;line-height:1.6;color:#a9c9b6}
-.page-loader{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;gap:15px;align-items:center;justify-content:center;background:#04150ff2;backdrop-filter:blur(8px);color:#e8fff1;font-weight:700;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
-.page-loader.show{opacity:1;visibility:visible}.loader-orbit{width:48px;height:48px;border:4px solid #ffffff25;border-top-color:#42e795;border-right-color:#f5cf62;border-radius:50%;animation:spin .75s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-button,a,.pack,.send{transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .28s,box-shadow .28s}
-</style></head><body><div class="gold-rain"></div>
-<header><div class="logo">JN STORE</div><button class="login-btn" onclick="openLogin()">ចូលគណនី</button></header>
+:root{--bg:#061721;--panel:#0c2b31;--panel2:#103b39;--mint:#47e2ae;--gold:#f5cf78;--line:#28665c;--muted:#a9c5c4}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 5%,#16443d 0,transparent 35%),radial-gradient(ellipse at 90% 40%,#102d45 0,transparent 38%),var(--bg);color:#f5fbf8;font-family:Arial,"Noto Sans Khmer",sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;background-image:radial-gradient(#d7f7e9 1px,transparent 1.6px),radial-gradient(#eacb7a 1px,transparent 1.7px);background-size:83px 97px,139px 151px;background-position:0 0,40px 60px;animation:drift 22s linear infinite}
+@keyframes drift{to{background-position:83px 97px,179px 211px}}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(16px,4vw,54px);background:#061a20dd;border-bottom:1px solid #3c8d76;backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:11px;font-weight:950;letter-spacing:.4px;font-size:clamp(19px,3vw,27px)}.brand-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#f6d98a,#d69d3f);color:#09251f;box-shadow:0 0 24px #e5c26b55;font-size:19px}
+.brand span{color:var(--gold)}.head-actions{display:flex;gap:9px;align-items:center}.pill{border:1px solid #4a9b83;border-radius:999px;padding:10px 15px;background:#0c3435;color:#eafff5;text-decoration:none;font-weight:800;cursor:pointer;transition:.25s}.pill.primary{background:linear-gradient(110deg,#f1d48b,#d9a84e);border:0;color:#18251e}.pill:active{transform:scale(.96)}
+main{width:min(1120px,100%);margin:auto;padding:26px 18px 55px;position:relative;z-index:1}
+.hero{position:relative;overflow:hidden;border:1px solid #428b74;border-radius:28px;background:linear-gradient(115deg,#0e4039eF,#092631ee);box-shadow:0 25px 65px #0006;margin-bottom:30px}
+.hero img{display:block;width:100%;aspect-ratio:2048/768;object-fit:cover;opacity:.96}
+.hero-caption{position:absolute;inset:auto 0 0;padding:24px 26px;background:linear-gradient(0deg,#061923ed,transparent);display:flex;align-items:end;justify-content:space-between;gap:15px}
+.eyebrow{color:var(--gold);font-size:12px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(25px,5vw,42px);margin:7px 0 4px;line-height:1.18}.hero p{margin:0;color:#d0e5dc;font-size:14px}.hero-cta{white-space:nowrap;text-decoration:none;color:#10231c;background:linear-gradient(110deg,#ffe6a5,#d9a443);font-weight:900;padding:13px 18px;border-radius:13px;box-shadow:0 8px 24px #d6a94d33}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:32px 2px 15px}.section-head h2{margin:0;font-size:clamp(21px,4vw,28px)}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.game-card{display:grid;grid-template-columns:150px 1fr auto;gap:19px;align-items:center;padding:16px;border-radius:24px;border:1px solid #367b6b;background:linear-gradient(125deg,#103c38ed,#0a2731ed);text-decoration:none;color:#fff;box-shadow:0 16px 38px #0005;transition:transform .3s,border-color .3s,box-shadow .3s;max-width:700px}
+.game-card:hover{transform:translateY(-5px);border-color:#e6c16c;box-shadow:0 20px 44px #0007,0 0 25px #4ce2ae19}.game-art{width:150px;aspect-ratio:1;border-radius:19px;overflow:hidden;border:1px solid #c5a85c66;background:#142e37}.game-art img{width:100%;height:100%;object-fit:cover;display:block}.game-copy h3{font-size:23px;margin:0 0 8px}.game-copy p{color:#b8d3cb;line-height:1.6;margin:0 0 11px;font-size:14px}.tags{display:flex;flex-wrap:wrap;gap:7px}.tag{font-size:11px;font-weight:800;color:#d8f5e8;border:1px solid #397968;background:#123d38;padding:6px 9px;border-radius:999px}.game-arrow{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#f5dc9a,#d2a147);color:#14251e;font-size:24px;font-weight:900}
+.trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}.trust{padding:16px;border-radius:18px;border:1px solid #25594f;background:#0a2730b8}.trust b{display:block;color:var(--gold);margin-bottom:5px}.trust span{color:#a9c5c4;font-size:12px;line-height:1.5}
+footer{text-align:center;color:#819f9e;padding:24px 12px;border-top:1px solid #204b4b;font-size:12px}
+.modal{display:none;position:fixed;inset:0;z-index:30;align-items:center;justify-content:center;padding:18px;background:#020c11c9;backdrop-filter:blur(12px)}.modal.show{display:flex;animation:fade .2s}.modal-box{position:relative;width:min(420px,100%);padding:27px 22px;border-radius:25px;border:1px solid #5aa58b;background:radial-gradient(circle at top,#17473e,#09242d 70%);box-shadow:0 25px 80px #000b;text-align:center;animation:pop .28s both}.close{position:absolute;right:14px;top:13px;background:#153c3a;border:1px solid #4b8878;color:white;border-radius:9px;padding:6px 10px}.gmark{margin:12px auto;width:62px;height:62px;background:white;border-radius:18px;color:#4285f4;font-size:39px;font-weight:900;display:grid;place-items:center}.google-button{width:100%;padding:14px;background:#fff;color:#30343b;border:1px solid #dadce0;border-radius:12px;font-weight:800;font-size:15px}.help{font-size:12px;line-height:1.6;color:#a9c5c4}
+.loader{position:fixed;inset:0;z-index:50;background:#04151deF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;opacity:0;visibility:hidden;transition:.2s;color:#f4e2b4;font-weight:800}.loader.show{opacity:1;visibility:visible}.spinner{width:48px;height:48px;border:4px solid #ffffff20;border-top-color:#54e3b0;border-right-color:#f3cd78;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes pop{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:620px){header{padding:11px 13px}.brand{font-size:18px}.brand-mark{width:36px;height:36px}.pill{padding:9px 11px;font-size:12px}main{padding:17px 12px 40px}.hero{border-radius:20px}.hero-caption{padding:14px;align-items:start;flex-direction:column}.hero h1{font-size:24px}.hero p{font-size:12px}.hero-cta{padding:10px 14px;font-size:12px}.game-card{grid-template-columns:94px 1fr auto;gap:12px;padding:11px;border-radius:19px}.game-art{width:94px;border-radius:14px}.game-copy h3{font-size:18px}.game-copy p{font-size:12px;margin-bottom:8px}.game-arrow{width:34px;height:34px;font-size:18px}.trust-row{grid-template-columns:1fr;gap:8px}.trust{padding:13px}.section-head p{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><div class="brand"><div class="brand-mark">JN</div><div><span>JN</span> STORE</div></div><div class="head-actions"><button class="pill" onclick="openLogin()">ចូលគណនី</button></div></header>
 <main>
-<div class="carousel" id="carousel" aria-label="បដាផ្សព្វផ្សាយ">
- <div class="track" id="track">
-  <div class="slide"><img src="banner1.png" alt="JN Store Roblox banner 1"></div>
-  <div class="slide"><img src="banner2.png" alt="JN Store Roblox banner 2"></div>
-  <div class="slide"><img src="banner3.png" alt="JN Store Roblox banner 3"></div>
- </div>
- <button class="arrow prev" id="prev" aria-label="Banner មុន">‹</button>
- <button class="arrow next" id="next" aria-label="Banner បន្ទាប់">›</button>
- <div class="dots" id="dots"><button class="dot active" aria-label="Banner 1"></button><button class="dot" aria-label="Banner 2"></button><button class="dot" aria-label="Banner 3"></button></div>
-</div>
-<h2 class="section-title">ជ្រើសរើសហ្គេម</h2>
-<a class="game" href="roblox.html" aria-label="បើកទំព័រ Roblox និងកញ្ចប់ Robux"><div class="game-art"><img src="roblox-home.png" alt="Roblox" loading="lazy"></div><div class="game-info"><h2>Robux Send</h2><div class="game-rating"><span class="star">◆</span><span>Robux</span><span class="new">New</span></div></div></a>
-
-</main><footer>© 2026 JN Store. All rights reserved.</footer>
-<div class="modal" id="loginModal" onclick="if(event.target===this)closeLogin()"><div class="modal-box google-box"><button class="close" type="button" onclick="closeLogin()" aria-label="បិទ">✕</button><div class="google-mark">G</div><h2>ចូលគណនី JN Store</h2><p class="google-sub">បន្តដោយប្រើគណនី Google របស់អ្នក</p><div id="googleButton" class="google-button-wrap"><button class="google-demo" type="button" onclick="googleSetupMessage()"><span class="g-icon">G</span> Sign in with Google</button></div><p class="google-help" id="googleHelp">ការចូលប្រើ Google ពិតប្រាកដត្រូវការកំណត់ Google OAuth Client ID និង Server សម្រាប់ផ្ទៀងផ្ទាត់។ គេហទំព័រនេះមិនស្នើសុំពាក្យសម្ងាត់ Google របស់អ្នកទេ។</p></div></div>
-<div class="page-loader" id="pageLoader" aria-live="polite"><div class="loader-orbit"></div><span>កំពុងបន្ត...</span></div>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
+<section class="hero"><img src="banner1.png" alt="JN Store gaming top-up"><div class="hero-caption"><div><div class="eyebrow">Premium game top-up</div><h1>TOP UP • PLAY • WIN</h1><p>ទិញ Robux ងាយស្រួល រហ័ស និងមានសុវត្ថិភាព</p></div><a class="hero-cta" href="roblox.html">ចាប់ផ្ដើមទិញ Robux →</a></div></section>
+<div class="section-head"><h2>ជ្រើសរើសសេវាកម្ម</h2><p>Choose your top-up service</p></div>
+<a class="game-card" href="roblox.html"><div class="game-art"><img src="roblox-home.png" alt="Roblox" loading="lazy"></div><div class="game-copy"><h3>Roblox Robux</h3><p>បញ្ចូល Robux ទៅកាន់គណនី Roblox របស់អ្នក ជាមួយដំណើរការបញ្ជាទិញសាមញ្ញ និងច្បាស់លាស់។</p><div class="tags"><span class="tag">INSTANT ORDER</span><span class="tag">KHQR PAYMENT</span><span class="tag">24/7 ORDER</span></div></div><div class="game-arrow">›</div></a>
+<div class="trust-row"><div class="trust"><b>✦ Premium Design</b><span>រចនាបថទំនើប ស្អាត និងងាយស្រួលប្រើលើទូរស័ព្ទ។</span></div><div class="trust"><b>◈ KHQR Checkout</b><span>បង្ហាញ QR សម្រាប់ការទូទាត់តាមការបញ្ជាទិញ។</span></div><div class="trust"><b>↗ Telegram Support</b><span>បន្តទៅ Telegram ដើម្បីផ្ញើវិក្កយបត្របញ្ជាក់ការទូទាត់។</span></div></div>
+</main><footer>© 2026 JN STORE · ALL RIGHTS RESERVED</footer>
+<div class="modal" id="loginModal" onclick="if(event.target===this)closeLogin()"><div class="modal-box"><button class="close" onclick="closeLogin()">✕</button><div class="gmark">G</div><h2>ចូលគណនី JN Store</h2><p style="color:#b8d3cb">បន្តដោយប្រើគណនី Google របស់អ្នក</p><button class="google-button" onclick="googleSetupMessage()">🌐 &nbsp; Sign in with Google</button><p class="help" id="googleHelp">Google Sign-In ពិតប្រាកដត្រូវការកំណត់ OAuth Client ID និងការផ្ទៀងផ្ទាត់នៅ Server។ សូមកុំបញ្ចូលពាក្យសម្ងាត់ Google នៅក្នុងទម្រង់មិនផ្លូវការ។</p></div></div>
+<div class="loader" id="pageLoader"><div class="spinner"></div><span>កំពុងបើកទំព័រ...</span></div>
 <script>
 function openLogin(){document.getElementById('loginModal').classList.add('show')}function closeLogin(){document.getElementById('loginModal').classList.remove('show')}
-function googleSetupMessage(){document.getElementById("googleHelp").textContent="សូមកំណត់ GOOGLE_CLIENT_ID ក្នុង Google Cloud Console និងភ្ជាប់ Server ដើម្បីផ្ទៀងផ្ទាត់ Google Sign-In។ មិនត្រូវប្រមូល ឬរក្សាទុកពាក្យសម្ងាត់ Google ទេ។"}
-function showPageLoader(){document.getElementById("pageLoader").classList.add("show")}
-document.querySelectorAll('a[href]').forEach(link=>{link.addEventListener('click',function(e){const href=this.getAttribute('href');if(!href||href.startsWith('#')||href.startsWith('javascript:')||this.target==='_blank')return;e.preventDefault();showPageLoader();setTimeout(()=>location.href=href,1000)})});
-const carousel=document.getElementById('carousel'),track=document.getElementById('track'),dots=[...document.querySelectorAll('.dot')];
-let current=0,startX=0,deltaX=0,dragging=false,timer=null;
-function showSlide(n){current=(n+3)%3;track.style.transform=`translateX(-${current*100}%)`;dots.forEach((d,i)=>d.classList.toggle('active',i===current))}
-function next(){showSlide(current+1)}function prev(){showSlide(current-1)}
-function restartTimer(){clearInterval(timer);timer=setInterval(next,3000)}
-document.getElementById('next').addEventListener('click',()=>{next();restartTimer()});
-document.getElementById('prev').addEventListener('click',()=>{prev();restartTimer()});
-dots.forEach((d,i)=>d.addEventListener('click',()=>{showSlide(i);restartTimer()}));
-carousel.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;dragging=true;startX=e.clientX;deltaX=0;carousel.setPointerCapture(e.pointerId);track.style.transition='none';clearInterval(timer)});
-carousel.addEventListener('pointermove',e=>{if(!dragging)return;deltaX=e.clientX-startX;const width=carousel.clientWidth;track.style.transform=`translateX(calc(-${current*100}% + ${deltaX}px))`});
-function finishDrag(){if(!dragging)return;dragging=false;track.style.transition='transform .65s cubic-bezier(.22,.75,.25,1)';if(Math.abs(deltaX)>45){deltaX<0?next():prev()}else showSlide(current);restartTimer()}
-carousel.addEventListener('pointerup',finishDrag);carousel.addEventListener('pointercancel',finishDrag);
-restartTimer();
+function googleSetupMessage(){document.getElementById('googleHelp').textContent='ការចូល Google ពិតប្រាកដមិនទាន់បានភ្ជាប់ទេ។ ត្រូវកំណត់ Google OAuth Client ID និង Server ផ្ទៀងផ្ទាត់ជាមុន។'}
+document.querySelectorAll('a[href]').forEach(a=>a.addEventListener('click',e=>{let h=a.getAttribute('href');if(!h||h.startsWith('#')||a.target==='_blank')return;e.preventDefault();document.getElementById('pageLoader').classList.add('show');setTimeout(()=>location.href=h,850)}));
 </script></body></html>

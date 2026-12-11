@@ -1,149 +1,75 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="km"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JN Store | Roblox Robux</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a25"><title>JN Store | Roblox Robux Top Up</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}button,a,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #f4d16f;outline-offset:3px}body{margin:0;font-family:Arial,"Noto Sans Khmer",sans-serif;background:#071b13;color:#fff;overflow-x:hidden}
-header{padding:14px 5%;display:flex;justify-content:space-between;align-items:center;background:#0b2a1c;border-bottom:1px solid #1b6845;gap:10px;flex-wrap:wrap;position:relative;z-index:2}
-.logo{font-size:22px;font-weight:900;color:#55ef9b}.head-right{display:flex;gap:9px;align-items:center}
-.back,.login-btn{color:#e7fff0;background:#12452e;border:1px solid #4cbd7d;padding:9px 12px;border-radius:9px;text-decoration:none;font-weight:bold;cursor:pointer}
-main{max-width:1050px;margin:auto;padding:22px 16px 45px;position:relative;z-index:1}
-.robux-banner{display:block;width:100%;height:auto;max-height:340px;object-fit:cover;border-radius:18px;margin:0 0 18px;border:1px solid #247a50;box-shadow:0 12px 28px #0005}.intro{padding:22px;border-radius:18px;background:linear-gradient(110deg,#087c48,#0d5536);margin-bottom:21px;position:relative;overflow:hidden}
-.intro:after{content:"";position:absolute;top:-55%;left:-45%;width:23%;height:210%;background:linear-gradient(90deg,transparent,#fff8,transparent);transform:rotate(25deg);animation:shine 3.8s linear infinite}
-@keyframes shine{0%{left:-45%}100%{left:130%}}
-.intro h1{margin:0 0 7px;font-size:25px}.intro p{margin:0;color:#dcffea;font-size:14px}
-h2{font-size:20px;margin:0 0 13px}
+:root{--bg:#061721;--panel:#0c2b31;--panel2:#103b39;--mint:#47e2ae;--gold:#f5cf78;--line:#28665c;--muted:#a9c5c4}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 8% 0%,#17483c 0,transparent 32%),radial-gradient(ellipse at 95% 50%,#102b45 0,transparent 35%),var(--bg);color:#f5fbf8;font-family:Arial,"Noto Sans Khmer",sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#d7f7e9 1px,transparent 1.6px),radial-gradient(#eacb7a 1px,transparent 1.7px);background-size:83px 97px,139px 151px;background-position:0 0,40px 60px;animation:drift 22s linear infinite}
+@keyframes drift{to{background-position:83px 97px,179px 211px}}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(13px,4vw,45px);background:#061a20e8;border-bottom:1px solid #3c8d76;backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:950;font-size:clamp(18px,3vw,24px)}.brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#f6d98a,#d69d3f);color:#09251f;display:grid;place-items:center;box-shadow:0 0 22px #e5c26b44}.brand span{color:var(--gold)}
+.head-actions{display:flex;gap:8px}.pill{border:1px solid #4a9b83;border-radius:999px;padding:9px 13px;background:#0c3435;color:#eafff5;text-decoration:none;font-size:13px;font-weight:800;cursor:pointer}.pill.gold{background:linear-gradient(110deg,#f1d48b,#d9a84e);border:0;color:#18251e}
+main{width:min(980px,100%);margin:auto;padding:18px 15px 55px;position:relative;z-index:1}
+.banner{width:100%;display:block;max-height:320px;object-fit:cover;border-radius:23px;border:1px solid #448c75;box-shadow:0 18px 45px #0007;margin-bottom:20px}
+.intro{position:relative;overflow:hidden;padding:23px;border-radius:22px;border:1px solid #4c947b;background:linear-gradient(115deg,#0f443c,#0b2932 85%);margin-bottom:19px;box-shadow:0 14px 36px #0004}
+.intro:after{content:"";position:absolute;top:-70%;left:-40%;width:24%;height:240%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffff18,transparent);animation:shine 5s linear infinite}@keyframes shine{to{left:130%}}
+.eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:900}.intro h1{font-size:clamp(23px,5vw,34px);margin:7px 0}.intro p{margin:0;color:#c5e2d8;font-size:13px;line-height:1.7}
+.step{position:relative;padding:19px;margin:16px 0;border-radius:23px;border:1px solid #367665;background:linear-gradient(145deg,#103a35ed,#0a2730ed);box-shadow:0 15px 35px #0004;overflow:hidden}
+.step-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}.num{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ffe9ac,#d5a84e);color:#1d2c25;font-size:18px;font-weight:950;box-shadow:0 5px 16px #d5a84e30}.step-head h2{font-size:19px;margin:0}
+label{display:block;color:#d5eee4;font-weight:700;font-size:13px;margin:0 0 8px}
+input{width:100%;padding:16px 15px;border-radius:15px;border:1px solid #548d7c;background:#f5f8fb;color:#132c2c;font-size:16px;outline:none;transition:border .2s,box-shadow .2s}input:focus{border-color:#f1ce78;box-shadow:0 0 0 4px #e9c66b22}
+.helper{font-size:12px;color:#a9c5c4;line-height:1.65;margin:10px 0 0}.safety{margin-top:14px;padding:13px 14px;border-radius:15px;background:#352932;border:1px solid #80535d;color:#f1d6bd;font-size:12px;line-height:1.7}
 .packages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.pack{display:flex;align-items:center;gap:11px;background:linear-gradient(145deg,#303133,#38352c);border:1px solid #42403b;border-radius:18px;padding:12px 10px;text-align:left;box-shadow:0 7px 18px #0003;position:relative;overflow:hidden;min-width:0;min-height:106px}
-.pack-icon{width:72px;height:72px;flex:0 0 72px;border-radius:13px;overflow:hidden;background:#242528;display:grid;place-items:center}
-.pack-icon img{width:100%;height:100%;object-fit:cover;display:block}
-.pack-info{min-width:0;flex:1}
-.pack h3{font-size:clamp(13px,2.6vw,18px);margin:0 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;font-weight:800}
-.amount{font-size:clamp(16px,3.2vw,23px);font-weight:900;color:#ffd329;white-space:nowrap;line-height:1.2}
-.price{display:none}
-.pack button{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;background:transparent}
-.pack .check{position:absolute;right:8px;bottom:5px;color:#ffe28d;font-size:10px}
-.pack.selected{border:2px solid #f5cf62;background:linear-gradient(145deg,#454039,#3e382b);box-shadow:0 0 16px #e9bd4c55}
-.pack.selected .amount{color:#ffe68a}
-.pack.selected{border:2px solid #f5cf62;background:linear-gradient(145deg,#28512d,#17452b);box-shadow:0 0 16px #e9bd4c55}
-.pack.selected button{background:#f0c65a;color:#302000;border-color:#ffe28d}
-.check{display:none;color:#ffe28d;font-size:12px;margin-top:6px;font-weight:bold}.pack.selected .check{display:block}
-.panel{display:none;margin-top:17px;background:#0d3020;border:1px solid #c99d37;border-radius:15px;padding:17px;animation:slideDown .35s ease}
-.panel.show{display:block}@keyframes slideDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
-label{display:block;margin:12px 0 6px;color:#d8f6e4}
-input{width:100%;padding:11px;border-radius:9px;border:1px solid #367c55;background:#071b13;color:#fff;font-size:15px}
-.order-summary{color:#ffe08a;font-weight:bold;margin:0 0 10px}
-.send{margin-top:15px;border:0;border-radius:10px;padding:12px;background:linear-gradient(90deg,#e5b844,#ffe69a,#d9a32c);color:#2b1b00;font-weight:900;cursor:pointer;width:100%;font-size:15px;box-shadow:0 5px 18px #d7a53644;transition:filter .2s,transform .2s,box-shadow .2s}
-.note{font-size:12px;color:#a9c9b6;line-height:1.55}
-
-@media(max-width:390px){.packages{gap:8px}.pack{gap:8px;padding:9px 7px;min-height:90px;border-radius:15px}.pack-icon{width:58px;height:58px;flex-basis:58px;border-radius:11px}.pack h3{font-size:12px}.amount{font-size:16px}}
-@media(min-width:700px){.packages{grid-template-columns:repeat(3,minmax(0,1fr))}.pack{min-height:112px}}
-button{transition:filter .2s,transform .2s,background .2s}button:active{transform:scale(.98);filter:brightness(1.08)}a{transition:filter .2s}a:active{filter:brightness(1.15)}
-
-.google-box{text-align:center;background:radial-gradient(circle at top,#174d39,#0b241b 72%);border:1px solid #56d99a}
-.google-mark{width:58px;height:58px;margin:8px auto 14px;border-radius:18px;background:#fff;color:#4285f4;display:grid;place-items:center;font-size:36px;font-weight:900;box-shadow:0 8px 28px #0005}
-.google-sub{color:#c9e8d7;margin:0 0 18px}.google-button-wrap{display:flex;justify-content:center;margin:16px 0}
-.google-demo{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:13px 16px;border-radius:12px;background:#fff;color:#30343b;font-weight:700;border:1px solid #dadce0;cursor:pointer;box-shadow:0 5px 18px #0003}
-.g-icon{font-size:21px;font-weight:900;color:#4285f4}.google-help{font-size:12px;line-height:1.6;color:#a9c9b6}
-.page-loader{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;gap:15px;align-items:center;justify-content:center;background:#04150ff2;backdrop-filter:blur(8px);color:#e8fff1;font-weight:700;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
-.page-loader.show{opacity:1;visibility:visible}.loader-orbit{width:48px;height:48px;border:4px solid #ffffff25;border-top-color:#42e795;border-right-color:#f5cf62;border-radius:50%;animation:spin .75s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-button,a,.pack,.send{transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .28s,box-shadow .28s}
-
-.gold-rain{position:fixed;inset:-20% 0 0;pointer-events:none;z-index:0;opacity:.35;background-image:radial-gradient(circle,#ffe08a 1px,transparent 2px),radial-gradient(circle,#d9a82f 1.5px,transparent 2.5px);background-size:83px 113px,137px 167px;background-position:0 0,40px 30px;animation:goldfall 12s linear infinite}
-@keyframes goldfall{to{transform:translateY(30%)}}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(5px)}
-.modal.show{display:flex;animation:modalFade .22s ease both}
-@keyframes modalFade{from{opacity:0}to{opacity:1}}
-.modal-box{position:relative;width:min(420px,100%);max-height:90vh;overflow:auto;background:#0d3020;border:1px solid #3b9b63;border-radius:20px;padding:24px 20px;box-shadow:0 20px 70px #000b;animation:modalPop .28s cubic-bezier(.2,.8,.2,1) both}
-@keyframes modalPop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-.close{position:absolute;right:14px;top:12px;border:1px solid #4b8d68;background:#123e2a;color:#e7fff0;border-radius:9px;padding:5px 10px;cursor:pointer;font-size:18px}
-</style></head>
-<body><div class="gold-rain"></div>
-<header><div class="logo">JN STORE · ROBLOX</div><div class="head-right"><a class="back" href="index.html">← ទំព័រដើម</a><button class="login-btn" onclick="openLogin()">ចូលគណនី</button></div></header>
+.pack{position:relative;display:flex;align-items:center;gap:11px;min-height:94px;padding:11px;border-radius:18px;border:1px solid #4c776b;background:linear-gradient(145deg,#163f39,#102d33);text-align:left;color:#fff;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s,background .25s;overflow:hidden}
+.pack:active{transform:scale(.975)}.pack:hover{border-color:#d8b967;transform:translateY(-2px)}
+.pack.selected{border:2px solid var(--gold);background:linear-gradient(145deg,#245348,#163d3b);box-shadow:0 0 0 3px #edc96b1a,0 8px 24px #0005}
+.pack-icon{width:60px;height:60px;flex:0 0 60px;border-radius:15px;overflow:hidden;background:#0c2028;border:1px solid #9b8956}.pack-icon img{width:100%;height:100%;object-fit:cover;display:block}
+.pack-info{min-width:0}.pack h3{font-size:clamp(13px,2.7vw,17px);margin:0 0 5px;white-space:nowrap}.amount{font-size:clamp(17px,3.5vw,22px);font-weight:950;color:var(--gold)}
+.check{display:none;font-size:11px;color:#9ef5c8;font-weight:900;margin-top:4px}.pack.selected .check{display:block}
+.summary{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 15px;border:1px solid #8a7547;border-radius:15px;background:#182d31;margin-top:14px}.summary small{display:block;color:#a9c5c4;font-size:11px;margin-bottom:4px}.summary strong{color:#ffe2a0;font-size:18px}
+.btn{width:100%;border:0;border-radius:15px;padding:15px 17px;margin-top:14px;background:linear-gradient(110deg,#f5d987,#d9a342);color:#17271e;font-weight:950;font-size:15px;cursor:pointer;box-shadow:0 9px 24px #d7a5362b;transition:transform .25s,filter .25s,box-shadow .25s}
+.btn:hover{filter:brightness(1.06);box-shadow:0 12px 30px #d7a53645}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.4)}
+.btn.secondary{background:linear-gradient(110deg,#1b8060,#36c38c);color:#06291d;box-shadow:0 8px 23px #26b77c25}
+.qr-wrap{display:grid;place-items:center;padding:14px;border-radius:19px;background:#fff;border:1px solid #dfd7c7;max-width:420px;margin:14px auto}.qr-wrap img{display:block;width:100%;height:auto;max-width:390px;object-fit:contain}
+.notice{padding:17px;border-radius:16px;background:linear-gradient(120deg,#173f39,#172f3c);border:1px solid #568d78;line-height:1.8;color:#e9f7ef}
+.mini{font-size:11px;color:#9ebbb4;line-height:1.6;text-align:center;margin:13px 0 0}
+.modal{display:none;position:fixed;inset:0;z-index:30;align-items:center;justify-content:center;padding:18px;background:#020c11c9;backdrop-filter:blur(12px)}.modal.show{display:flex;animation:fade .2s}.modal-box{position:relative;width:min(420px,100%);padding:27px 22px;border-radius:25px;border:1px solid #5aa58b;background:radial-gradient(circle at top,#17473e,#09242d 70%);box-shadow:0 25px 80px #000b;text-align:center;animation:pop .28s both}.close{position:absolute;right:14px;top:13px;background:#153c3a;border:1px solid #4b8878;color:white;border-radius:9px;padding:6px 10px}.gmark{margin:12px auto;width:62px;height:62px;background:white;border-radius:18px;color:#4285f4;font-size:39px;font-weight:900;display:grid;place-items:center}.google-button{width:100%;padding:14px;background:#fff;color:#30343b;border:1px solid #dadce0;border-radius:12px;font-weight:800;font-size:15px}.help{font-size:12px;line-height:1.6;color:#a9c5c4}
+.loader{position:fixed;inset:0;z-index:50;background:#04151deF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;opacity:0;visibility:hidden;transition:.2s;color:#f4e2b4;font-weight:800}.loader.show{opacity:1;visibility:visible}.spinner{width:48px;height:48px;border:4px solid #ffffff20;border-top-color:#54e3b0;border-right-color:#f3cd78;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes pop{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:none}}
+[hidden]{display:none!important}
+@media(max-width:420px){main{padding:13px 10px 42px}.step{padding:15px;border-radius:19px}.pack{gap:8px;padding:9px;min-height:82px}.pack-icon{width:49px;height:49px;flex-basis:49px;border-radius:12px}.pack h3{font-size:12px}.amount{font-size:16px}.step-head h2{font-size:17px}.intro{padding:18px}}
+@media(min-width:760px){.packages{grid-template-columns:repeat(3,minmax(0,1fr))}.pack{min-height:104px}.pack-icon{width:66px;height:66px;flex-basis:66px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><div class="brand"><div class="brand-mark">JN</div><div><span>JN</span> STORE · ROBLOX</div></div><div class="head-actions"><a class="pill" href="index.html">← ទំព័រដើម</a><button class="pill gold" onclick="openLogin()">ចូលគណនី</button></div></header>
 <main>
-<img class="robux-banner" src="robux-banner.png" alt="Roblox Robux top up banner">
-<section class="intro"><h1>កញ្ចប់ Robux</h1><p>ជ្រើសរើសកញ្ចប់ដែលអ្នកចង់ទិញ</p></section>
-<h2>ជ្រើសរើសកញ្ចប់</h2><div class="packages" id="packages"></div>
-<section class="panel" id="order">
-<h2>បញ្ជាក់ការបញ្ជាទិញ</h2>
-<p class="order-summary" id="chosen">សូមជ្រើសរើសកញ្ចប់ Robux</p>
-
-<div class="checkout-step show" id="stepUsername">
- <h3>ជំហានទី 1៖ បញ្ចូល Roblox Username</h3>
- <label for="username">Roblox Username</label>
- <input id="username" autocomplete="off" placeholder="បញ្ចូល Roblox Username របស់អ្នក">
- <button class="send" type="button" onclick="showPaymentQR()">បន្ត →</button>
- <p class="note">សូមបញ្ចូលឈ្មោះ Roblox របស់អ្នកឱ្យបានត្រឹមត្រូវ។</p>
-</div>
-
-<div class="checkout-step" id="stepQR" hidden>
- <h3>ជំហានទី 2៖ ស្កេន QR ដើម្បីបង់ប្រាក់</h3>
- <p class="note">សូមស្កេន QR ខាងក្រោមដើម្បីទូទាត់ប្រាក់តាមចំនួនដែលបានជ្រើសរើស។</p>
- <div class="qr-frame"><img src="payment-qr.jpg" alt="QR ទូទាត់ប្រាក់របស់ JN Store" onerror="this.style.display='none';document.getElementById('qrMissing').hidden=false"><p id="qrMissing" class="note" hidden>សូមដាក់រូប QR របស់អ្នកក្នុង Folder ដូចគ្នានឹង roblox.html ហើយដាក់ឈ្មោះថា payment-qr.png</p></div>
- <button class="send" type="button" onclick="showTelegramNotice()">បន្តទៅ Telegram →</button>
-</div>
-
-<div class="checkout-step" id="stepTelegram" hidden>
- <h3>ជំហានទី 3៖ បន្តទៅ Telegram</h3>
- <div class="notice-box">
-  <strong>សួស្ដី!</strong>
-  <p>បើសិនជាអ្នកចូលទៅដល់ Telegram ហើយ កុំភ្លេចដាក់រូបវិក្កយបត្រចូលផង។ សូមអរគុណ។</p>
- </div>
- <button class="send" type="button" onclick="acknowledgeAndOpenTelegram()">យល់ព្រម</button>
-</div>
-</section></main><footer>© 2026 JN Store</footer>
-<div class="modal" id="loginModal" onclick="if(event.target===this)closeLogin()"><div class="modal-box google-box"><button class="close" type="button" onclick="closeLogin()" aria-label="បិទ">✕</button><div class="google-mark">G</div><h2>ចូលគណនី JN Store</h2><p class="google-sub">បន្តដោយប្រើគណនី Google របស់អ្នក</p><div id="googleButton" class="google-button-wrap"><button class="google-demo" type="button" onclick="googleSetupMessage()"><span class="g-icon">G</span> Sign in with Google</button></div><p class="google-help" id="googleHelp">ការចូលប្រើ Google ពិតប្រាកដត្រូវការកំណត់ Google OAuth Client ID និង Server សម្រាប់ផ្ទៀងផ្ទាត់។ គេហទំព័រនេះមិនស្នើសុំពាក្យសម្ងាត់ Google របស់អ្នកទេ។</p></div></div>
-<div class="page-loader" id="pageLoader" aria-live="polite"><div class="loader-orbit"></div><span>កំពុងបន្ត...</span></div>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
+<img class="banner" src="robux-banner.png" alt="Roblox Robux top up banner">
+<section class="intro"><div class="eyebrow">OFFICIAL TOP-UP FLOW</div><h1>Roblox Robux Top Up</h1><p>បំពេញព័ត៌មាន ជ្រើសរើសកញ្ចប់ និងទូទាត់តាម KHQR យ៉ាងងាយស្រួល។</p></section>
+<section class="step" id="stepUsername"><div class="step-head"><div class="num">1</div><h2>បញ្ចូល Roblox Username</h2></div><label for="username">Roblox Username</label><input id="username" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="សូមបញ្ចូលឈ្មោះ Roblox របស់អ្នក"><p class="helper">សូមពិនិត្យឈ្មោះឱ្យបានត្រឹមត្រូវ មុនពេលបន្តទៅជំហានបន្ទាប់។</p><div class="safety">🔒 សុវត្ថិភាពគណនី៖ JN Store មិនត្រូវការពាក្យសម្ងាត់ Roblox របស់អ្នកទេ។ សូមបញ្ចូលតែ Username ប៉ុណ្ណោះ។</div></section>
+<section class="step" id="stepPackages"><div class="step-head"><div class="num">2</div><h2>ជ្រើសរើសកញ្ចប់ Robux</h2></div><p class="helper" style="margin:0 0 13px">ចុចលើកញ្ចប់ដែលអ្នកចង់ទិញ។ សូមពិនិត្យចំនួន និងតម្លៃមុនទូទាត់។</p><div class="packages" id="packages"></div><div class="summary"><div><small>កញ្ចប់ដែលបានជ្រើសរើស</small><strong id="chosen">មិនទាន់ជ្រើសរើស</strong></div><div style="text-align:right"><small>សរុប</small><strong id="total">—</strong></div></div></section>
+<section class="step" id="stepPayment"><div class="step-head"><div class="num">3</div><h2>ការទូទាត់តាម KHQR</h2></div><p class="helper">បន្ទាប់ពីបញ្ចូល Username និងជ្រើសរើសកញ្ចប់រួច ចុចប៊ូតុងខាងក្រោមដើម្បីបង្ហាញ QR ទូទាត់។</p><button class="btn" id="showQRBtn" onclick="showPaymentQR()" disabled>បង្ហាញ QR ទូទាត់ →</button><div id="qrArea" hidden><div class="summary"><div><small>សូមបង់តាមចំនួននេះ</small><strong id="qrAmount">—</strong></div><div style="text-align:right"><small>Roblox Username</small><strong id="qrUser">—</strong></div></div><div class="qr-wrap"><img src="payment-qr.png" alt="KHQR payment code" onerror="this.onerror=null;this.src='payment-qr.jpg'"></div><p class="mini">សូមស្កេន KHQR ហើយបង់ប្រាក់ឱ្យត្រូវនឹងចំនួនសរុបដែលបានបង្ហាញ។</p><button class="btn secondary" onclick="showTelegramNotice()">បន្តទៅ Telegram →</button></div></section>
+<section class="step" id="stepTelegram" hidden><div class="step-head"><div class="num">4</div><h2>បញ្ជាក់ការបញ្ជាទិញតាម Telegram</h2></div><div class="notice"><strong>សួស្ដី!</strong><br>បើសិនជាអ្នកចូលទៅដល់ Telegram ហើយ កុំភ្លេចដាក់រូបវិក្កយបត្រចូលផង។ សូមអរគុណ។</div><button class="btn" onclick="acknowledgeAndOpenTelegram()">យល់ព្រម · បន្តទៅ Telegram</button></section>
+</main><footer style="text-align:center;color:#819f9e;padding:22px 12px;border-top:1px solid #204b4b;font-size:12px">© 2026 JN STORE · ROBLOX TOP UP</footer>
+<div class="modal" id="loginModal" onclick="if(event.target===this)closeLogin()"><div class="modal-box"><button class="close" onclick="closeLogin()">✕</button><div class="gmark">G</div><h2>ចូលគណនី JN Store</h2><p style="color:#b8d3cb">បន្តដោយប្រើគណនី Google របស់អ្នក</p><button class="google-button" onclick="googleSetupMessage()">🌐 &nbsp; Sign in with Google</button><p class="help" id="googleHelp">Google Sign-In ពិតប្រាកដត្រូវការកំណត់ OAuth Client ID និងការផ្ទៀងផ្ទាត់នៅ Server។ សូមកុំបញ្ចូលពាក្យសម្ងាត់ Google នៅក្នុងទម្រង់មិនផ្លូវការ។</p></div></div>
+<div class="loader" id="pageLoader"><div class="spinner"></div><span>កំពុងបន្ត...</span></div>
 <script>
-// កែចំនួន Robux និងតម្លៃនៅទីនេះ
 const PACKAGES=[
- {name:"Starter",robux:"100 Robux",price:"$1.00"},
- {name:"Basic",robux:"400 Robux",price:"$4.00"},
- {name:"Popular",robux:"800 Robux",price:"$8.00"},
- {name:"Premium",robux:"1,700 Robux",price:"$17.00"},
- {name:"Mega",robux:"4,500 Robux",price:"$45.00"},
- {name:"Ultra",robux:"10,000 Robux",price:"$100.00"}
+{name:"Starter",robux:"100 Robux",price:"$1.00"},
+{name:"Basic",robux:"400 Robux",price:"$4.00"},
+{name:"Popular",robux:"800 Robux",price:"$8.00"},
+{name:"Premium",robux:"1,700 Robux",price:"$17.00"},
+{name:"Mega",robux:"4,500 Robux",price:"$45.00"},
+{name:"Ultra",robux:"10,000 Robux",price:"$100.00"}
 ];
-const TELEGRAM_LINK="https://t.me/rbeab_serj";
-let selected=null;
+const TELEGRAM_LINK="https://t.me/rbeab_serj";let selected=null;
 const wrap=document.getElementById("packages");
-PACKAGES.forEach(p=>{
- const card=document.createElement("div");card.className="pack";
- card.innerHTML=`<div class="pack-icon"><img src="robux-coin-icon.png" alt="Robux"></div><div class="pack-info"><h3>${p.robux}</h3><div class="amount">${p.price}</div></div><button type="button" aria-label="ជ្រើសរើស ${p.robux}"></button><div class="check">✓</div>`;
- card.querySelector("button").addEventListener("click",()=>{
-  selected=p;document.querySelectorAll(".pack").forEach(x=>x.classList.remove("selected"));card.classList.add("selected");
-  document.getElementById("chosen").textContent=`✓ ${p.robux} — ${p.price}`;
-  const panel=document.getElementById("order");panel.classList.add("show");panel.scrollIntoView({behavior:"smooth",block:"nearest"});
- });
- wrap.appendChild(card);
-});
-function showPaymentQR(){
- const username=document.getElementById("username").value.trim();
- if(!username){alert("សូមបញ្ចូល Roblox Username ជាមុនសិន។");document.getElementById("username").focus();return;}
- if(!selected){alert("សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន។");return;}
- document.getElementById("stepUsername").hidden=true;
- document.getElementById("stepQR").hidden=false;
- document.getElementById("stepTelegram").hidden=true;
- document.getElementById("stepQR").scrollIntoView({behavior:"smooth",block:"center"});
-}
-function showTelegramNotice(){
- document.getElementById("stepUsername").hidden=true;
- document.getElementById("stepQR").hidden=true;
- document.getElementById("stepTelegram").hidden=false;
- document.getElementById("stepTelegram").scrollIntoView({behavior:"smooth",block:"center"});
-}
-function acknowledgeAndOpenTelegram(){
- const username=document.getElementById("username").value.trim();
- if(!username){alert("សូមបញ្ចូល Roblox Username ជាមុនសិន។");return;}
- if(!selected){alert("សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន។");return;}
- const message=`សួស្តីបង ខ្ញុំចង់បញ្ជាទិញ Robux។\nកញ្ចប់៖ ${selected.robux}\nតម្លៃ៖ ${selected.price}\nRoblox Username៖ ${username}\n\nខ្ញុំបានស្កេន QR រួចហើយ។ ខ្ញុំនឹងភ្ជាប់រូបវិក្កយបត្រក្នុង Chat នេះ។`;
- showPageLoader();setTimeout(()=>{window.open(`${TELEGRAM_LINK}?text=${encodeURIComponent(message)}`,"_blank","noopener");document.getElementById("pageLoader").classList.remove("show")},1000);
-}
-function openLogin(){document.getElementById("loginModal").classList.add("show")}
-function closeLogin(){document.getElementById("loginModal").classList.remove("show")}
-function googleSetupMessage(){document.getElementById("googleHelp").textContent="សូមកំណត់ GOOGLE_CLIENT_ID ក្នុង Google Cloud Console និងភ្ជាប់ Server ដើម្បីផ្ទៀងផ្ទាត់ Google Sign-In។ មិនត្រូវប្រមូល ឬរក្សាទុកពាក្យសម្ងាត់ Google ទេ។"}
-function showPageLoader(){document.getElementById("pageLoader").classList.add("show")}
-document.querySelectorAll('a[href]').forEach(link=>{link.addEventListener('click',function(e){const href=this.getAttribute('href');if(!href||href.startsWith('#')||href.startsWith('javascript:')||this.target==='_blank')return;e.preventDefault();showPageLoader();setTimeout(()=>location.href=href,1000)})});
+PACKAGES.forEach(p=>{const card=document.createElement("button");card.type="button";card.className="pack";card.innerHTML=`<div class="pack-icon"><img src="robux-coin-icon.png" alt=""></div><div class="pack-info"><h3>${p.robux}</h3><div class="amount">${p.price}</div><div class="check">✓ បានជ្រើសរើស</div></div>`;card.addEventListener("click",()=>{selected=p;document.querySelectorAll(".pack").forEach(x=>x.classList.remove("selected"));card.classList.add("selected");document.getElementById("chosen").textContent=p.robux;document.getElementById("total").textContent=p.price;document.getElementById("showQRBtn").disabled=!document.getElementById("username").value.trim();});wrap.appendChild(card)});
+document.getElementById("username").addEventListener("input",e=>{document.getElementById("showQRBtn").disabled=!(e.target.value.trim()&&selected)});
+function showPaymentQR(){const username=document.getElementById("username").value.trim();if(!username){document.getElementById("username").focus();alert("សូមបញ្ចូល Roblox Username ជាមុនសិន។");return}if(!selected){alert("សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន។");return}document.getElementById("qrAmount").textContent=selected.price;document.getElementById("qrUser").textContent=username;document.getElementById("qrArea").hidden=false;document.getElementById("qrArea").scrollIntoView({behavior:"smooth",block:"center"})}
+function showTelegramNotice(){document.getElementById("stepTelegram").hidden=false;document.getElementById("stepTelegram").scrollIntoView({behavior:"smooth",block:"center"})}
+function acknowledgeAndOpenTelegram(){const username=document.getElementById("username").value.trim();if(!username||!selected)return;const message=`សួស្តីបង ខ្ញុំចង់បញ្ជាទិញ Robux។\nកញ្ចប់៖ ${selected.robux}\nតម្លៃ៖ ${selected.price}\nRoblox Username៖ ${username}\n\nខ្ញុំនឹងភ្ជាប់រូបវិក្កយបត្រក្នុង Chat នេះ។`;document.getElementById("pageLoader").classList.add("show");setTimeout(()=>{window.location.href=TELEGRAM_LINK+"?text="+encodeURIComponent(message)},850)}
+function openLogin(){document.getElementById("loginModal").classList.add("show")}function closeLogin(){document.getElementById("loginModal").classList.remove("show")}
+function googleSetupMessage(){document.getElementById("googleHelp").textContent="ការចូល Google ពិតប្រាកដមិនទាន់បានភ្ជាប់ទេ។ ត្រូវកំណត់ Google OAuth Client ID និង Server ផ្ទៀងផ្ទាត់ជាមុន។"}
+document.querySelectorAll('a[href]').forEach(a=>a.addEventListener('click',e=>{let h=a.getAttribute('href');if(!h||h.startsWith('#')||a.target==='_blank')return;e.preventDefault();document.getElementById('pageLoader').classList.add('show');setTimeout(()=>location.href=h,850)}));
 </script></body></html>
