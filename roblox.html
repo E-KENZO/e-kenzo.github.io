@@ -19,7 +19,17 @@ main{width:min(980px,100%);margin:auto;padding:18px 15px 55px;position:relative;
 .step-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}.num{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ffe9ac,#d5a84e);color:#1d2c25;font-size:18px;font-weight:950;box-shadow:0 5px 16px #d5a84e30}.step-head h2{font-size:19px;margin:0}
 label{display:block;color:#d5eee4;font-weight:700;font-size:13px;margin:0 0 8px}
 input{width:100%;padding:16px 15px;border-radius:15px;border:1px solid #548d7c;background:#f5f8fb;color:#132c2c;font-size:16px;outline:none;transition:border .2s,box-shadow .2s}input:focus{border-color:#f1ce78;box-shadow:0 0 0 4px #e9c66b22}
-.helper{font-size:12px;color:#a9c5c4;line-height:1.65;margin:10px 0 0}.safety{margin-top:14px;padding:13px 14px;border-radius:15px;background:#352932;border:1px solid #80535d;color:#f1d6bd;font-size:12px;line-height:1.7}
+.helper{font-size:12px;color:#a9c5c4;line-height:1.65;margin:10px 0 0}
+.verify-row{display:flex;gap:9px;align-items:stretch;margin-top:10px}
+.verify-btn{flex:0 0 auto;border:1px solid #58b994;border-radius:13px;padding:0 16px;background:linear-gradient(120deg,#176d56,#229b70);color:#f3fff9;font-weight:900;font-size:13px;cursor:pointer;transition:transform .2s,filter .2s}
+.verify-btn:active{transform:scale(.97)}.verify-btn:disabled{opacity:.55;cursor:wait}
+.verify-status{min-height:22px;margin:9px 0 0;font-size:12px;line-height:1.6;color:#b7d4ca}
+.verify-status.ok{color:#8df0b7}.verify-status.error{color:#ffb3a9}
+.roblox-profile{display:flex;align-items:center;gap:13px;margin-top:12px;padding:12px;border:1px solid #4b9b7a;border-radius:16px;background:linear-gradient(120deg,#123d36,#102c36)}
+.roblox-profile[hidden]{display:none!important}.roblox-profile img{width:68px;height:68px;object-fit:cover;border-radius:15px;background:#0a1c23;border:1px solid #e2c879}
+.roblox-profile strong{display:block;color:#f7e3ad;font-size:15px}.roblox-profile small{display:block;color:#b8d5ca;margin-top:4px;overflow-wrap:anywhere}
+@media(max-width:420px){.verify-row{flex-direction:column}.verify-btn{min-height:46px}}
+.safety{margin-top:14px;padding:13px 14px;border-radius:15px;background:#352932;border:1px solid #80535d;color:#f1d6bd;font-size:12px;line-height:1.7}
 .packages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .pack{position:relative;display:flex;align-items:center;gap:11px;min-height:94px;padding:11px;border-radius:18px;border:1px solid #4c776b;background:linear-gradient(145deg,#163f39,#102d33);text-align:left;color:#fff;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s,background .25s;overflow:hidden}
 .pack:active{transform:scale(.975)}.pack:hover{border-color:#d8b967;transform:translateY(-2px)}
@@ -42,11 +52,11 @@ input{width:100%;padding:16px 15px;border-radius:15px;border:1px solid #548d7c;b
 @media(min-width:760px){.packages{grid-template-columns:repeat(3,minmax(0,1fr))}.pack{min-height:104px}.pack-icon{width:66px;height:66px;flex-basis:66px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style></head><body>
-<header><div class="brand"><div class="brand-mark">JN</div><div><span>𝑱𝑵</span> 𝑺𝑻𝑶𝑹𝑬 · ROBLOX</div></div><div class="head-actions"><a class="pill" href="index.html"> ទំព័រដើម</a><button class="pill gold" onclick="openLogin()">ចូលគណនី</button></div></header>
+<header><div class="brand"><div class="brand-mark">JN</div><div><span>JN</span> STORE · ROBLOX</div></div><div class="head-actions"><a class="pill" href="index.html">← ទំព័រដើម</a><button class="pill gold" onclick="openLogin()">ចូលគណនី</button></div></header>
 <main>
 <img class="banner" src="robux-banner.png" alt="Roblox Robux top up banner">
 <section class="intro"><div class="eyebrow">OFFICIAL TOP-UP FLOW</div><h1>Roblox Robux Top Up</h1><p>បំពេញព័ត៌មាន ជ្រើសរើសកញ្ចប់ និងទូទាត់តាម KHQR យ៉ាងងាយស្រួល។</p></section>
-<section class="step" id="stepUsername"><div class="step-head"><div class="num">1</div><h2>បញ្ចូល Roblox Username</h2></div><label for="username">Roblox Username</label><input id="username" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="សូមបញ្ចូលឈ្មោះ Roblox របស់អ្នក"><p class="helper">សូមពិនិត្យឈ្មោះឱ្យបានត្រឹមត្រូវ មុនពេលបន្តទៅជំហានបន្ទាប់។</p><div class="safety">🔒 សុវត្ថិភាពគណនី៖ JN Store មិនត្រូវការពាក្យសម្ងាត់ Roblox របស់អ្នកទេ។ សូមបញ្ចូលតែ Username ប៉ុណ្ណោះ។</div></section>
+<section class="step" id="stepUsername"><div class="step-head"><div class="num">1</div><h2>បញ្ចូល Roblox Username</h2></div><label for="username">Roblox Username</label><input id="username" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="សូមបញ្ចូលឈ្មោះ Roblox របស់អ្នក"><div class="verify-row"><button class="verify-btn" id="verifyUserBtn" type="button" onclick="verifyRobloxUser()">🔎 ឆែកឈ្មោះ Roblox</button></div><p class="verify-status" id="verifyStatus" aria-live="polite">បញ្ចូល Username រួចចុច «ឆែកឈ្មោះ Roblox» ដើម្បីបង្ហាញឈ្មោះ និងរូប Avatar។</p><div class="roblox-profile" id="robloxProfile" hidden><img id="robloxAvatar" alt="Roblox avatar"><div><strong id="robloxDisplayName">—</strong><small id="robloxVerifiedUsername">@—</small><small id="robloxUserId">User ID: —</small></div></div><p class="helper">សូមពិនិត្យរូប Avatar និងឈ្មោះគណនីឱ្យត្រូវ មុនពេលជ្រើសរើសកញ្ចប់។</p><div class="safety">🔒 សុវត្ថិភាពគណនី៖ JN Store មិនត្រូវការពាក្យសម្ងាត់ Roblox របស់អ្នកទេ។ សូមបញ្ចូលតែ Username ប៉ុណ្ណោះ។</div></section>
 <section class="step" id="stepPackages"><div class="step-head"><div class="num">2</div><h2>ជ្រើសរើសកញ្ចប់ Robux</h2></div><p class="helper" style="margin:0 0 13px">ចុចលើកញ្ចប់ដែលអ្នកចង់ទិញ។ សូមពិនិត្យចំនួន និងតម្លៃមុនទូទាត់។</p><div class="packages" id="packages"></div><div class="summary"><div><small>កញ្ចប់ដែលបានជ្រើសរើស</small><strong id="chosen">មិនទាន់ជ្រើសរើស</strong></div><div style="text-align:right"><small>សរុប</small><strong id="total">—</strong></div></div></section>
 <section class="step" id="stepPayment"><div class="step-head"><div class="num">3</div><h2>ការទូទាត់តាម KHQR</h2></div><p class="helper">បន្ទាប់ពីបញ្ចូល Username និងជ្រើសរើសកញ្ចប់រួច ចុចប៊ូតុងខាងក្រោមដើម្បីបង្ហាញ QR ទូទាត់។</p><button class="btn" id="showQRBtn" onclick="showPaymentQR()" disabled>បង្ហាញ QR ទូទាត់ →</button><div id="qrArea" hidden><div class="summary"><div><small>សូមបង់តាមចំនួននេះ</small><strong id="qrAmount">—</strong></div><div style="text-align:right"><small>Roblox Username</small><strong id="qrUser">—</strong></div></div><div class="qr-wrap"><img src="payment-qr.png" alt="KHQR payment code" onerror="this.onerror=null;this.src='payment-qr.jpg'"></div><p class="mini">សូមស្កេន KHQR ហើយបង់ប្រាក់ឱ្យត្រូវនឹងចំនួនសរុបដែលបានបង្ហាញ។</p><button class="btn secondary" onclick="showTelegramNotice()">បន្តទៅ Telegram →</button></div></section>
 <section class="step" id="stepTelegram" hidden><div class="step-head"><div class="num">4</div><h2>បញ្ជាក់ការបញ្ជាទិញតាម Telegram</h2></div><div class="notice"><strong>សួស្ដី!</strong><br>បើសិនជាអ្នកចូលទៅដល់ Telegram ហើយ កុំភ្លេចដាក់រូបវិក្កយបត្រចូលផង។ សូមអរគុណ។</div><button class="btn" onclick="acknowledgeAndOpenTelegram()">យល់ព្រម · បន្តទៅ Telegram</button></section>
@@ -66,13 +76,61 @@ const PACKAGES=[
 {name:"send",robux:"900 Robux",price:"$7.65"},
 {name:"send",robux:"1000 Robux",price:"$8.50"}
 ];
-const TELEGRAM_LINK="https://t.me/rbeab_serj";let selected=null;
+const TELEGRAM_LINK="https://t.me/rbeab_serj";
+// បន្ទាប់ពី Deploy Cloudflare Worker សូមដាក់ URL /lookup របស់ Worker នៅទីនេះ។
+const ROBLOX_API_PROXY="https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev/lookup";
+let selected=null;let verifiedRobloxUser=null;
 const wrap=document.getElementById("packages");
-PACKAGES.forEach(p=>{const card=document.createElement("button");card.type="button";card.className="pack";card.innerHTML=`<div class="pack-icon"><img src="robux-coin-icon.png" alt=""></div><div class="pack-info"><h3>${p.robux}</h3><div class="amount">${p.price}</div><div class="check">✓ បានជ្រើសរើស</div></div>`;card.addEventListener("click",()=>{selected=p;document.querySelectorAll(".pack").forEach(x=>x.classList.remove("selected"));card.classList.add("selected");document.getElementById("chosen").textContent=p.robux;document.getElementById("total").textContent=p.price;document.getElementById("showQRBtn").disabled=!document.getElementById("username").value.trim();});wrap.appendChild(card)});
-document.getElementById("username").addEventListener("input",e=>{document.getElementById("showQRBtn").disabled=!(e.target.value.trim()&&selected)});
-function showPaymentQR(){const username=document.getElementById("username").value.trim();if(!username){document.getElementById("username").focus();alert("សូមបញ្ចូល Roblox Username ជាមុនសិន។");return}if(!selected){alert("សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន។");return}document.getElementById("qrAmount").textContent=selected.price;document.getElementById("qrUser").textContent=username;document.getElementById("qrArea").hidden=false;document.getElementById("qrArea").scrollIntoView({behavior:"smooth",block:"center"})}
+PACKAGES.forEach(p=>{const card=document.createElement("button");card.type="button";card.className="pack";card.innerHTML=`<div class="pack-icon"><img src="robux-coin-icon.png" alt=""></div><div class="pack-info"><h3>${p.robux}</h3><div class="amount">${p.price}</div><div class="check">✓ បានជ្រើសរើស</div></div>`;card.addEventListener("click",()=>{selected=p;document.querySelectorAll(".pack").forEach(x=>x.classList.remove("selected"));card.classList.add("selected");document.getElementById("chosen").textContent=p.robux;document.getElementById("total").textContent=p.price;document.getElementById("showQRBtn").disabled=!(verifiedRobloxUser&&verifiedRobloxUser.name.toLowerCase()===document.getElementById("username").value.trim().toLowerCase());});wrap.appendChild(card)});
+document.getElementById("username").addEventListener("input",e=>{
+  verifiedRobloxUser=null;
+  document.getElementById("robloxProfile").hidden=true;
+  const status=document.getElementById("verifyStatus");
+  status.className="verify-status";
+  status.textContent="ឈ្មោះបានផ្លាស់ប្តូរ។ សូមឆែក Username ម្តងទៀត។";
+  document.getElementById("showQRBtn").disabled=true;
+});
+async function verifyRobloxUser(){
+  const input=document.getElementById("username");
+  const username=input.value.trim();
+  const btn=document.getElementById("verifyUserBtn");
+  const status=document.getElementById("verifyStatus");
+  const profile=document.getElementById("robloxProfile");
+  verifiedRobloxUser=null;
+  document.getElementById("showQRBtn").disabled=true;
+  profile.hidden=true;
+  if(!username){status.className="verify-status error";status.textContent="សូមបញ្ចូល Roblox Username ជាមុនសិន។";input.focus();return;}
+  if(ROBLOX_API_PROXY.includes("YOUR-WORKER-NAME")){
+    status.className="verify-status error";
+    status.textContent="មិនទាន់ភ្ជាប់ API ទេ។ សូម Deploy Cloudflare Worker ហើយដាក់ URL របស់វានៅក្នុង ROBLOX_API_PROXY ក្នុង roblox.html។";
+    return;
+  }
+  btn.disabled=true;btn.textContent="កំពុងឆែក...";
+  status.className="verify-status";status.textContent="កំពុងភ្ជាប់ Roblox ដើម្បីផ្ទៀងផ្ទាត់ Username...";
+  try{
+    const response=await fetch(ROBLOX_API_PROXY,{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({username})
+    });
+    const data=await response.json();
+    if(!response.ok||!data.success)throw new Error(data.message||"រកមិនឃើញគណនី Roblox នេះទេ។");
+    verifiedRobloxUser=data.user;
+    document.getElementById("robloxAvatar").src=data.user.avatarUrl;
+    document.getElementById("robloxDisplayName").textContent=data.user.displayName||data.user.name;
+    document.getElementById("robloxVerifiedUsername").textContent="@"+data.user.name;
+    document.getElementById("robloxUserId").textContent="User ID: "+data.user.id;
+    profile.hidden=false;
+    status.className="verify-status ok";
+    status.textContent="✓ បានផ្ទៀងផ្ទាត់គណនី Roblox ជោគជ័យ។ សូមពិនិត្យរូប និងឈ្មោះខាងលើ។";
+    document.getElementById("showQRBtn").disabled=!selected;
+  }catch(error){
+    status.className="verify-status error";
+    status.textContent="មិនអាចផ្ទៀងផ្ទាត់បាន៖ "+(error.message||"មានបញ្ហាក្នុងការតភ្ជាប់។");
+  }finally{btn.disabled=false;btn.textContent="🔎 ឆែកឈ្មោះ Roblox";}
+}
+function showPaymentQR(){const username=document.getElementById("username").value.trim();if(!verifiedRobloxUser||verifiedRobloxUser.name.toLowerCase()!==username.toLowerCase()){alert("សូមឆែក Roblox Username ឱ្យបានជោគជ័យជាមុនសិន។");document.getElementById("verifyUserBtn").focus();return}if(!selected){alert("សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន។");return}document.getElementById("qrAmount").textContent=selected.price;document.getElementById("qrUser").textContent=username;document.getElementById("qrArea").hidden=false;document.getElementById("qrArea").scrollIntoView({behavior:"smooth",block:"center"})}
 function showTelegramNotice(){document.getElementById("stepTelegram").hidden=false;document.getElementById("stepTelegram").scrollIntoView({behavior:"smooth",block:"center"})}
-function acknowledgeAndOpenTelegram(){const username=document.getElementById("username").value.trim();if(!username||!selected)return;const message=`សួស្តីបង ខ្ញុំចង់បញ្ជាទិញ Robux។\nកញ្ចប់៖ ${selected.robux}\nតម្លៃ៖ ${selected.price}\nRoblox Username៖ ${username}\n\nខ្ញុំនឹងភ្ជាប់រូបវិក្កយបត្រក្នុង Chat នេះ។`;document.getElementById("pageLoader").classList.add("show");setTimeout(()=>{window.location.href=TELEGRAM_LINK+"?text="+encodeURIComponent(message)},850)}
+function acknowledgeAndOpenTelegram(){const username=document.getElementById("username").value.trim();if(!username||!selected)return;const message=`សួស្តីបង ខ្ញុំចង់បញ្ជាទិញ Robux។\nកញ្ចប់៖ ${selected.robux}\nតម្លៃ៖ ${selected.price}\nRoblox Username៖ ${verifiedRobloxUser.name}\nRoblox Display Name៖ ${verifiedRobloxUser.displayName}\nRoblox User ID៖ ${verifiedRobloxUser.id}\n\nខ្ញុំនឹងភ្ជាប់រូបវិក្កយបត្រក្នុង Chat នេះ។`;document.getElementById("pageLoader").classList.add("show");setTimeout(()=>{window.location.href=TELEGRAM_LINK+"?text="+encodeURIComponent(message)},850)}
 function openLogin(){document.getElementById("loginModal").classList.add("show")}function closeLogin(){document.getElementById("loginModal").classList.remove("show")}
 function googleSetupMessage(){document.getElementById("googleHelp").textContent="ការចូល Google ពិតប្រាកដមិនទាន់បានភ្ជាប់ទេ។ ត្រូវកំណត់ Google OAuth Client ID និង Server ផ្ទៀងផ្ទាត់ជាមុន។"}
 document.querySelectorAll('a[href]').forEach(a=>a.addEventListener('click',e=>{let h=a.getAttribute('href');if(!h||h.startsWith('#')||a.target==='_blank')return;e.preventDefault();document.getElementById('pageLoader').classList.add('show');setTimeout(()=>location.href=h,850)}));

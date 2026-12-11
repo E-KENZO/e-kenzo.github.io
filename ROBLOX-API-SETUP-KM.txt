@@ -1,0 +1,48 @@
+JN STORE — ROBLOX USERNAME CHECK + AVATAR
+==========================================
+
+អ្វីដែលបានបន្ថែម
+- ប៊ូតុង "ឆែកឈ្មោះ Roblox"
+- ផ្ទៀងផ្ទាត់ Username តាម Roblox Users API
+- បង្ហាញ Display Name, Username, User ID និងរូប Avatar
+- មិនអនុញ្ញាតឱ្យបន្តទៅ QR ទេ រហូតដល់ Username ត្រូវបានផ្ទៀងផ្ទាត់
+- កែសញ្ញាក្បៀសក្នុង PACKAGES ដែលខ្វះ ដើម្បីឱ្យកញ្ចប់ទាំងអស់បង្ហាញបាន
+
+សំខាន់
+Website របស់អ្នកជា static GitHub Pages។ ដើម្បីកុំឱ្យ Browser ជួបបញ្ហា CORS
+ពេលហៅ Roblox API យើងប្រើ Cloudflare Worker ជា proxy តូចមួយ។
+Worker នេះប្រើតែ public Roblox endpoints ហើយមិនស្នើសុំ Roblox password,
+cookie ឬ API key របស់អ្នកទិញទេ។
+
+ជំហាន A — Deploy Cloudflare Worker
+1. ចូល https://dash.cloudflare.com/ ហើយបង្កើតគណនី/ចូលគណនី។
+2. ចូល Workers & Pages → Create → Create Worker។
+3. ដាក់ឈ្មោះឧទាហរណ៍ jn-roblox-lookup រួច Deploy។
+4. ចុច Edit code ហើយលុបកូដគំរូចេញ។
+5. បើកឯកសារ roblox-api-worker.js ក្នុង ZIP នេះ ហើយ Copy កូដទាំងអស់។
+6. Paste ចូល Cloudflare Worker editor រួច Save and Deploy។
+7. ចម្លង Worker URL ដែល Cloudflare ផ្តល់ឱ្យ។ វាមានទម្រង់ប្រហែល៖
+   https://jn-roblox-lookup.YOUR-SUBDOMAIN.workers.dev
+
+ជំហាន B — ភ្ជាប់ Worker ទៅ Website
+1. បើក roblox.html ក្នុង GitHub Repository របស់អ្នក។
+2. ស្វែងរកបន្ទាត់៖
+   const ROBLOX_API_PROXY="https://YOUR-WORKER-NAME.YOUR-SUBDOMAIN.workers.dev/lookup";
+3. ជំនួស URL គំរូដោយ Worker URL ពិតរបស់អ្នក ហើយបន្ថែម /lookup នៅខាងចុង។
+   ឧទាហរណ៍៖
+   const ROBLOX_API_PROXY="https://jn-roblox-lookup.YOUR-SUBDOMAIN.workers.dev/lookup";
+4. Save / Commit changes ហើយរង់ចាំ GitHub Pages update។
+
+ជំហាន C — សាកល្បង
+1. បើកទំព័រ Roblox Top Up របស់ JN Store។
+2. វាយ Username ពិតរបស់អ្នក (មិនមែន Display Name)។
+3. ចុច "ឆែកឈ្មោះ Roblox"។
+4. ពិនិត្យរូប Avatar, Display Name និង Username។
+5. បន្ទាប់ពីឆែកបានជោគជ័យ ទើបអាចជ្រើសកញ្ចប់ និងបង្ហាញ KHQR។
+
+ចំណាំសុវត្ថិភាព
+- កុំស្នើសុំ/រក្សាទុក Roblox password ឬ .ROBLOSECURITY cookie របស់អតិថិជន។
+- ការឆែកនេះបញ្ជាក់ថា Username មានពិត និងបង្ហាញរូប Avatar ប៉ុណ្ណោះ។
+  វាមិនបញ្ជាក់ថាអ្នកបង់ប្រាក់ជាម្ចាស់គណនីនោះទេ។
+- សូមកុំប្រើការឆែកឈ្មោះជាភស្តុតាងនៃការទូទាត់ប្រាក់។
+- ប្រសិនបើ Worker URL មិនទាន់ដាក់ Website នឹងបង្ហាញសារថាមិនទាន់ភ្ជាប់ API។
