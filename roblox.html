@@ -45,6 +45,14 @@ input{width:100%;padding:11px;border-radius:9px;border:1px solid #367c55;backgro
 .account-card:active{transform:scale(.985);filter:brightness(1.08)}
 .upload-box{border:1px dashed #51b982;border-radius:12px;background:#082519;padding:12px;margin-top:5px}.upload-box input{border:0;padding:5px;background:transparent;font-size:13px}.upload-help{margin:8px 0;color:#9fdbb7;font-size:12px}.upload-box img{display:block;max-width:100%;max-height:210px;object-fit:contain;border-radius:9px;margin:10px auto 0}.file-name{font-size:12px;color:#ffe08a;margin:8px 0 0;overflow-wrap:anywhere}
 @media(max-width:390px){.accounts-section{padding:12px}.account-grid{gap:8px}.account-details{padding:9px}.account-details h3{font-size:13px}.account-details p{font-size:11px}.account-cta{font-size:11px;padding:8px 5px}.available{display:none}}
+
+.checkout-step{margin-top:14px}.checkout-step[hidden]{display:none}
+.verified-info{margin-top:14px;padding:13px;border:1px solid #3c9d68;border-radius:12px;background:#0a291b;color:#e6fff0}
+.verified-info p{margin:6px 0;overflow-wrap:anywhere}
+.qr-frame{margin:14px auto;padding:12px;max-width:320px;min-height:180px;border:1px dashed #51b982;border-radius:14px;background:#082519;display:grid;place-items:center}
+.qr-frame img{display:block;max-width:100%;max-height:320px;object-fit:contain;border-radius:8px}
+.notice-box{margin-top:15px;padding:13px;border:1px solid #c99d37;border-radius:12px;background:#302711;color:#ffe7a1;line-height:1.65}
+.notice-box p{margin:6px 0 0;font-size:13px}
 .gold-rain{position:fixed;inset:-20% 0 0;pointer-events:none;z-index:3;opacity:.58;background-image:radial-gradient(circle,#ffe08a 1px,transparent 2px),radial-gradient(circle,#d9a82f 1.5px,transparent 2.5px),radial-gradient(circle,#fff1b0 1px,transparent 2px);background-size:83px 113px,137px 167px,191px 139px;background-position:0 0,40px 30px,90px 70px;animation:goldfall 12s linear infinite}
 @keyframes goldfall{to{transform:translateY(30%)}}
 .modal{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}
@@ -77,18 +85,46 @@ button{transition:filter .2s,transform .2s,background .2s}button:active{transfor
  <p class="note">រូប និងព័ត៌មានទាំងនេះជាគំរូសម្រាប់កែ។ សូមប្ដូររូប account1.png / account2.png និងអត្ថបទក្នុង roblox.html មុនផ្សព្វផ្សាយលក់។</p>
 </section>
 
-<section class="panel" id="order"><h2>បញ្ជាក់ការបញ្ជាទិញ</h2><p class="order-summary" id="chosen">សូមជ្រើសរើសកញ្ចប់</p>
-<label for="username">Roblox Username</label><input id="username" placeholder="បញ្ចូល Roblox Username">
-<label for="invoice">រូបវិក្កយបត្រ / បង្កាន់ដៃបង់ប្រាក់</label>
-<div class="upload-box">
- <input id="invoice" type="file" accept="image/*" onchange="previewInvoice(event)">
- <p class="upload-help">សូមជ្រើសរើសរូបវិក្កយបត្ររបស់អ្នកនៅទីនេះ</p>
- <img id="invoicePreview" alt="Invoice preview" hidden>
- <p id="invoiceName" class="file-name">មិនទាន់បានជ្រើសរើសរូបភាព</p>
+<section class="panel" id="order">
+<h2>បញ្ជាក់ការបញ្ជាទិញ</h2>
+<p class="order-summary" id="chosen">សូមជ្រើសរើសកញ្ចប់ Robux</p>
+
+<div class="checkout-step show" id="stepUsername">
+ <h3>ជំហានទី 1៖ ផ្ទៀងផ្ទាត់ Roblox Username</h3>
+ <label for="username">Roblox Username</label>
+ <input id="username" autocomplete="off" placeholder="បញ្ចូល Roblox Username របស់អ្នក">
+ <button class="send" type="button" id="verifyBtn" onclick="verifyRobloxUsername()">ឆែកឈ្មោះ Roblox</button>
+ <p id="verifyStatus" class="note" role="status">ប្រព័ន្ធនឹងឆែក Username ជាមួយ Roblox ដើម្បីបង្ហាញឈ្មោះគណនីដែលរកឃើញ។</p>
+ <div id="verifiedInfo" class="verified-info" hidden>
+  <p><strong>Username ដែលបានផ្ទៀងផ្ទាត់៖</strong> <span id="verifiedUsername"></span></p>
+  <p><strong>Display Name៖</strong> <span id="verifiedDisplayName"></span></p>
+  <button class="send" type="button" onclick="showPaymentQR()">បន្តទៅបង់ប្រាក់ →</button>
+ </div>
 </div>
 
-<button class="send" onclick="sendOrder()">បន្តទៅ Telegram</button>
-<p class="note">ចុចប៊ូតុងនេះដើម្បីបើក Chat ជាមួយហាង។ Telegram នឹងបង្ហាញសារដែលបានរៀបចំជាមុន ហើយអ្នកអាចចុច Send ដោយខ្លួនឯង។</p>
+<div class="checkout-step" id="stepQR" hidden>
+ <h3>ជំហានទី 2៖ ស្កេន QR ដើម្បីបង់ប្រាក់</h3>
+ <p class="note">សូមស្កេន QR ខាងក្រោមដើម្បីទូទាត់ប្រាក់តាមចំនួនដែលបានជ្រើសរើស។</p>
+ <div class="qr-frame"><img src="payment-qr.png" alt="QR ទូទាត់ប្រាក់របស់ JN Store" onerror="this.style.display='none';document.getElementById('qrMissing').hidden=false"><p id="qrMissing" class="note" hidden>សូមដាក់រូប QR របស់អ្នកក្នុង Folder ដូចគ្នានឹង roblox.html ហើយដាក់ឈ្មោះថា payment-qr.png</p></div>
+ <button class="send" type="button" onclick="showInvoiceStep()">ខ្ញុំបានបង់ប្រាក់រួចហើយ →</button>
+</div>
+
+<div class="checkout-step" id="stepInvoice" hidden>
+ <h3>ជំហានទី 3៖ ដាក់រូបវិក្កយបត្រ</h3>
+ <label for="invoice">សូមដាក់រូបវិក្កយបត្រនៅទីនេះ</label>
+ <div class="upload-box">
+  <input id="invoice" type="file" accept="image/*" onchange="previewInvoice(event)">
+  <p class="upload-help">សូមជ្រើសរើសរូបភាពវិក្កយបត្រ ឬបង្កាន់ដៃបង់ប្រាក់ពីធនាគាររបស់អ្នក។</p>
+  <img id="invoicePreview" alt="Invoice preview" hidden>
+  <p id="invoiceName" class="file-name">មិនទាន់បានជ្រើសរើសរូបភាព</p>
+ </div>
+ <div class="notice-box">
+  <strong>សូមចំណាំ!</strong>
+  <p>ពេលអ្នកចូលទៅដល់ Telegram សូមកុំភ្លេចផ្ញើរូបភាពវិក្កយបត្រ ឬបង្កាន់ដៃដែលបានថតពីគណនីធនាគាររបស់អ្នកផង។ រូបភាពដែលអ្នកជ្រើសរើសនៅទីនេះមិនអាចភ្ជាប់ទៅ Telegram ដោយស្វ័យប្រវត្តិបានទេ។</p>
+ </div>
+ <button class="send" type="button" onclick="acknowledgeAndOpenTelegram()">យល់ហើយ</button>
+ <p class="note">បន្ទាប់ពី Telegram បើក សូម Attach រូបវិក្កយបត្រម្តងទៀត ហើយចុច Send។</p>
+</div>
 </section></main><footer>© 2026 JN Store</footer>
 <div class="modal" id="loginModal" onclick="if(event.target===this)closeLogin()"><div class="modal-box"><span class="close" onclick="closeLogin()">✕</span><h2>ចូលគណនី JN Store</h2>
 <label>អ៊ីមែល ឬ ឈ្មោះគណនី</label><input placeholder="បញ្ចូលអ៊ីមែល ឬឈ្មោះគណនី">
@@ -118,30 +154,72 @@ PACKAGES.forEach(p=>{
  });
  wrap.appendChild(card);
 });
-function sendOrder(){
- const username=document.getElementById("username").value.trim();
- if(!selected){alert("សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន");return;}
- if(!username){alert("សូមបញ្ចូល Roblox Username");return;}
- const message=`សួស្តីបង ខ្ញុំចង់បញ្ជាទិញ Robux\nកញ្ចប់៖ ${selected.robux}\nតម្លៃ៖ ${selected.price}\nRoblox Username៖ ${username}`;
- window.open(`${TELEGRAM_LINK}?text=${encodeURIComponent(message)}`,"_blank");
+let verifiedRoblox=null;
+document.getElementById("username").addEventListener("input",()=>{
+ verifiedRoblox=null;
+ document.getElementById("verifiedInfo").hidden=true;
+ document.getElementById("verifyStatus").textContent="Username បានផ្លាស់ប្ដូរ។ សូមឆែកម្ដងទៀត។";
+});
+async function verifyRobloxUsername(){
+ const input=document.getElementById("username");
+ const username=input.value.trim();
+ const status=document.getElementById("verifyStatus");
+ const button=document.getElementById("verifyBtn");
+ const info=document.getElementById("verifiedInfo");
+ info.hidden=true;
+ if(!username){status.textContent="សូមបញ្ចូល Roblox Username ជាមុនសិន។";return;}
+ button.disabled=true;button.textContent="កំពុងឆែក...";status.textContent="កំពុងស្វែងរកគណនី Roblox...";
+ try{
+  const response=await fetch("https://users.roblox.com/v1/usernames/users",{
+   method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({usernames:[username],excludeBannedUsers:false})
+  });
+  if(!response.ok) throw new Error("Roblox lookup unavailable");
+  const result=await response.json();
+  const user=result.data&&result.data[0];
+  if(!user){verifiedRoblox=null;status.textContent="រកមិនឃើញ Username នេះទេ។ សូមពិនិត្យអក្ខរាវិរុទ្ធ ហើយសាកល្បងម្ដងទៀត។";return;}
+  verifiedRoblox={name:user.name,displayName:user.displayName,id:user.id};
+  document.getElementById("verifiedUsername").textContent=user.name;
+  document.getElementById("verifiedDisplayName").textContent=user.displayName;
+  info.hidden=false;
+  status.textContent="បានរកឃើញគណនី Roblox។ សូមពិនិត្យព័ត៌មានខាងក្រោម។";
+ }catch(error){
+  verifiedRoblox=null;
+  status.textContent="មិនអាចភ្ជាប់ទៅ Roblox ដើម្បីឆែកបានទេ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយសាកម្ដងទៀត។";
+ }finally{button.disabled=false;button.textContent="ឆែកឈ្មោះ Roblox";}
+}
+function showPaymentQR(){
+ if(!verifiedRoblox){alert("សូមផ្ទៀងផ្ទាត់ Roblox Username ជាមុនសិន។");return;}
+ document.getElementById("stepUsername").hidden=true;
+ document.getElementById("stepQR").hidden=false;
+ document.getElementById("stepInvoice").hidden=true;
+ document.getElementById("stepQR").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function showInvoiceStep(){
+ document.getElementById("stepUsername").hidden=true;
+ document.getElementById("stepQR").hidden=true;
+ document.getElementById("stepInvoice").hidden=false;
+ document.getElementById("stepInvoice").scrollIntoView({behavior:"smooth",block:"center"});
 }
 function previewInvoice(event){
- const file=event.target.files && event.target.files[0];
+ const file=event.target.files&&event.target.files[0];
  const preview=document.getElementById("invoicePreview");
  const name=document.getElementById("invoiceName");
  if(!file){preview.hidden=true;preview.removeAttribute("src");name.textContent="មិនទាន់បានជ្រើសរើសរូបភាព";return;}
  if(!file.type.startsWith("image/")){alert("សូមជ្រើសរើសឯកសាររូបភាព");event.target.value="";return;}
  preview.src=URL.createObjectURL(file);preview.hidden=false;name.textContent="បានជ្រើសរើស៖ "+file.name;
 }
-function sendOrder(){
- const username=document.getElementById("username").value.trim();
+function acknowledgeAndOpenTelegram(){
  const invoice=document.getElementById("invoice").files[0];
- if(!selected){alert("សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន");return;}
- if(!username){alert("សូមបញ្ចូល Roblox Username");return;}
- if(!invoice){alert("សូមដាក់រូបវិក្កយបត្រជាមុនសិន");return;}
- const message=`សួស្តីបង ខ្ញុំចង់បញ្ជាទិញ Robux\nកញ្ចប់៖ ${selected.robux}\nតម្លៃ៖ ${selected.price}\nRoblox Username៖ ${username}\n\nខ្ញុំនឹងផ្ញើរូបវិក្កយបត្រភ្ជាប់ក្នុង Chat នេះ។`;
- window.open(`${TELEGRAM_LINK}?text=${encodeURIComponent(message)}`,"_blank");
- alert("Telegram នឹងបើកជាមួយសាររួចរាល់។ សូមចុច Attach ដើម្បីភ្ជាប់រូបវិក្កយបត្រ ហើយចុច Send។");
+ if(!verifiedRoblox){alert("សូមផ្ទៀងផ្ទាត់ Roblox Username ជាមុនសិន។");return;}
+ if(!invoice){alert("សូមដាក់រូបវិក្កយបត្រជាមុនសិន។");return;}
+ if(!selected){alert("សូមជ្រើសរើសកញ្ចប់ Robux ជាមុនសិន។");return;}
+ const message=`សួស្តីបង ខ្ញុំចង់បញ្ជាទិញ Robux។\nកញ្ចប់៖ ${selected.robux}\nតម្លៃ៖ ${selected.price}\nRoblox Username៖ ${verifiedRoblox.name}\nRoblox Display Name៖ ${verifiedRoblox.displayName}\nRoblox User ID៖ ${verifiedRoblox.id}\n\nខ្ញុំបានបង់ប្រាក់រួចហើយ។ ខ្ញុំនឹងភ្ជាប់រូបវិក្កយបត្រពីធនាគារក្នុង Chat នេះ។`;
+ window.open(`${TELEGRAM_LINK}?text=${encodeURIComponent(message)}`,"_blank","noopener");
+}
+function contactAccount(number){
+ const message=`សួស្តីបង ខ្ញុំចង់ទិញអាខោន Roblox លេខ ${number+1} បង។`;
+ window.open(`${TELEGRAM_LINK}?text=${encodeURIComponent(message)}`,"_blank","noopener");
 }
 function openLogin(){document.getElementById("loginModal").classList.add("show")}
 function closeLogin(){document.getElementById("loginModal").classList.remove("show")}
