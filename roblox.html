@@ -49,6 +49,15 @@ button{transition:filter .2s,transform .2s,background .2s}button:active{transfor
 .page-loader.show{opacity:1;visibility:visible}.loader-orbit{width:48px;height:48px;border:4px solid #ffffff25;border-top-color:#42e795;border-right-color:#f5cf62;border-radius:50%;animation:spin .75s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 button,a,.pack,.send{transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .28s,box-shadow .28s}
+
+.gold-rain{position:fixed;inset:-20% 0 0;pointer-events:none;z-index:0;opacity:.35;background-image:radial-gradient(circle,#ffe08a 1px,transparent 2px),radial-gradient(circle,#d9a82f 1.5px,transparent 2.5px);background-size:83px 113px,137px 167px;background-position:0 0,40px 30px;animation:goldfall 12s linear infinite}
+@keyframes goldfall{to{transform:translateY(30%)}}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(5px)}
+.modal.show{display:flex;animation:modalFade .22s ease both}
+@keyframes modalFade{from{opacity:0}to{opacity:1}}
+.modal-box{position:relative;width:min(420px,100%);max-height:90vh;overflow:auto;background:#0d3020;border:1px solid #3b9b63;border-radius:20px;padding:24px 20px;box-shadow:0 20px 70px #000b;animation:modalPop .28s cubic-bezier(.2,.8,.2,1) both}
+@keyframes modalPop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.close{position:absolute;right:14px;top:12px;border:1px solid #4b8d68;background:#123e2a;color:#e7fff0;border-radius:9px;padding:5px 10px;cursor:pointer;font-size:18px}
 </style></head>
 <body><div class="gold-rain"></div>
 <header><div class="logo">JN STORE · ROBLOX</div><div class="head-right"><a class="back" href="index.html">← ទំព័រដើម</a><button class="login-btn" onclick="openLogin()">ចូលគណនី</button></div></header>
@@ -87,7 +96,7 @@ button,a,.pack,.send{transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .
 <div class="modal" id="loginModal" onclick="if(event.target===this)closeLogin()"><div class="modal-box google-box"><button class="close" type="button" onclick="closeLogin()" aria-label="បិទ">✕</button><div class="google-mark">G</div><h2>ចូលគណនី JN Store</h2><p class="google-sub">បន្តដោយប្រើគណនី Google របស់អ្នក</p><div id="googleButton" class="google-button-wrap"><button class="google-demo" type="button" onclick="googleSetupMessage()"><span class="g-icon">G</span> Sign in with Google</button></div><p class="google-help" id="googleHelp">ការចូលប្រើ Google ពិតប្រាកដត្រូវការកំណត់ Google OAuth Client ID និង Server សម្រាប់ផ្ទៀងផ្ទាត់។ គេហទំព័រនេះមិនស្នើសុំពាក្យសម្ងាត់ Google របស់អ្នកទេ។</p></div></div>
 <div class="page-loader" id="pageLoader" aria-live="polite"><div class="loader-orbit"></div><span>កំពុងបន្ត...</span></div>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<script><script>
+<script>
 // កែចំនួន Robux និងតម្លៃនៅទីនេះ
 const PACKAGES=[
  {name:"Starter",robux:"100 Robux",price:"$1.00"},
